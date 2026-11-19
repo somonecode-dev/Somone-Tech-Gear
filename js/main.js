@@ -1,8 +1,67 @@
+const STORE_API_PRODUCTS_URL = 'https://somone-tech-gear-backend.onrender.com/api/products';
+window.API_PRODUCTS_CACHE = null;
+
+function normalizeStoreProduct(raw) {
+  if (!raw) return null;
+  const id = String(raw._id || raw.id);
+  const name = raw.name || raw.nom || 'Produit sans nom';
+  const price = Number(raw.price ?? raw.prix ?? 0);
+  const description = raw.description || '';
+  const category = raw.category || raw.categorie || 'Général';
+
+  let images = [];
+  if (Array.isArray(raw.images) && raw.images.length > 0) {
+    images = raw.images;
+  } else if (raw.image) {
+    images = [raw.image];
+  } else {
+    images = ['https://via.placeholder.com/300x200?text=Somone+Gear'];
+  }
+
+  return {
+    ...raw,
+    id,
+    _id: id,
+    name,
+    nom: name,
+    price,
+    prix: price,
+    description,
+    category,
+    categorie: category,
+    image: images[0],
+    images
+  };
+}
+
+// Charge et met en cache les produits depuis l'API (avec repli sur PRODUITS local)
+window.getStoreProducts = async function (forceRefresh = false) {
+  if (!forceRefresh && Array.isArray(window.API_PRODUCTS_CACHE)) {
+    return window.API_PRODUCTS_CACHE;
+  }
+
+  try {
+    const response = await fetch(STORE_API_PRODUCTS_URL);
+    if (!response.ok) throw new Error(`Erreur HTTP ${response.status}`);
+    const data = await response.json();
+    const list = Array.isArray(data) ? data : (data.products || []);
+    window.API_PRODUCTS_CACHE = list.map(normalizeStoreProduct);
+    return window.API_PRODUCTS_CACHE;
+  } catch (error) {
+    console.warn("API produits indisponible :", error.message);
+    if (typeof PRODUITS !== 'undefined' && Array.isArray(PRODUITS)) {
+      window.API_PRODUCTS_CACHE = PRODUITS.map(normalizeStoreProduct);
+      return window.API_PRODUCTS_CACHE;
+    }
+    return [];
+  }
+};
+
 // Initialisation globale et gestion du state local
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   updateBadges();
-  initMobileMenu(); // Initialisation du menu hamburger mobile
+  initMobileMenu();
 });
 
 // 1. Mise à jour des compteurs (Badges Navbar)
@@ -10,8 +69,7 @@ function updateBadges() {
   const panier = JSON.parse(localStorage.getItem('panier')) || [];
   const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
 
-  // Somme totale des quantités dans le panier
-  const totalPanier = panier.reduce((total, item) => total + item.quantite, 0);
+  const totalPanier = panier.reduce((total, item) => total + (Number(item.quantite) || 1), 0);
 
   const cartBadge = document.getElementById('cart-badge');
   const wishlistBadge = document.getElementById('wishlist-badge');
@@ -49,7 +107,6 @@ function initMobileMenu() {
       navMenu.classList.toggle('active');
     });
 
-    // Fermer le menu au clic sur un lien de navigation
     const navLinks = navMenu.querySelectorAll('a');
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
@@ -60,60 +117,121 @@ function initMobileMenu() {
   }
 }
 
-// Fonction pour ouvrir la modale d'un produit avec ses 3 images
-function openQuickView(productId) {
-  const product = PRODUITS.find(p => p.id === productId);
+// Fonction pour ouvrir la modale d'un produit
+async function openQuickView(productId) {
+  const modal = document.getElementById('quickview-modal');
+  if (!modal) return;
+
+  const products = await window.getStoreProducts();
+  const product = products.find(p => String(p.id) === String(productId));
   if (!product) return;
 
-  const modal = document.getElementById('quickview-modal');
   const mainImg = document.getElementById('qv-main-img');
   const thumbsContainer = document.getElementById('qv-thumbnails');
 
-  // Remplissage des données
-  document.getElementById('qv-title').textContent = product.nom;
-  document.getElementById('qv-category').textContent = product.categorie;
-  document.getElementById('qv-price').textContent = `${product.prix.toLocaleString('fr-FR')} FCFA`;
-  document.getElementById('qv-description').textContent = product.description;
+  const qvTitle = document.getElementById('qv-title');
+  if (qvTitle) qvTitle.textContent = product.name;
 
-  // Image principale (1ère image)
+  const qvCategory = document.getElementById('qv-category');
+  if (qvCategory) qvCategory.textContent = product.category;
+
+  const qvPrice = document.getElementById('qv-price');
+  if (qvPrice) qvPrice.textContent = `${product.price.toLocaleString('fr-FR')} FCFA`;
+
+  const qvDesc = document.getElementById('qv-description');
+  if (qvDesc) qvDesc.textContent = product.description;
+
   const images = product.images && product.images.length > 0 ? product.images : [product.image];
-  mainImg.src = images[0];
+  if (mainImg) mainImg.src = images[0];
 
-  // Génération des vignettes (les 3 images)
-  thumbsContainer.innerHTML = images.map((imgSrc, index) => `
-    <img 
-      src="${imgSrc}" 
-      class="thumb-img ${index === 0 ? 'active' : ''}" 
-      onclick="changeQuickViewImage('${imgSrc}', this)"
-      alt="${product.nom}"
-    />
-  `).join('');
+  if (thumbsContainer) {
+    thumbsContainer.innerHTML = images.map((imgSrc, index) => `
+      <img 
+        src="${imgSrc}" 
+        class="thumb-img ${index === 0 ? 'active' : ''}" 
+        onclick="changeQuickViewImage('${imgSrc}', this)"
+        alt="${product.name}"
+      />
+    `).join('');
+  }
 
-  // Bouton d'ajout au panier dans la modale
   const addBtn = document.getElementById('qv-add-btn');
-   addBtn.onclick = () => {
-     if (typeof addToCartWishlist === 'function') {
-       addToCartWishlist(product.id);
-     } else if (typeof addToCartBoutique === 'function') {
-       addToCartBoutique(product.id);
-     } else if (typeof addToCart === 'function') {
-       addToCart(product.id);
-     }
-  
-     closeQuickView();
-    };
+  if (addBtn) {
+    addBtn.classList.remove('btn-success-anim');
+    addBtn.style.transform = 'none';
+
+    const panier = JSON.parse(localStorage.getItem('panier')) || [];
+    const cartItem = panier.find(item => String(item.id) === String(productId));
+
+    if (cartItem) {
+      addBtn.innerHTML = `<i class="fa-solid fa-check"></i> Déjà dans le panier (x${cartItem.quantite})`;
+      addBtn.style.background = 'rgba(16, 185, 129, 0.12)';
+      addBtn.style.color = '#10b981';
+      addBtn.style.border = '1px solid rgba(16, 185, 129, 0.35)';
+      addBtn.style.cursor = 'default';
+      addBtn.style.boxShadow = 'none';
+      addBtn.style.opacity = '1';
+      addBtn.onmouseenter = null;
+      addBtn.onmouseleave = null;
+      addBtn.style.pointerEvents = 'none';
+      addBtn.onclick = null;
+    } else {
+      addBtn.style.background = '';
+      addBtn.style.color = '';
+      addBtn.style.border = '';
+      addBtn.style.cursor = 'pointer';
+      addBtn.style.pointerEvents = 'auto';
+      addBtn.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Ajouter au panier`;
+
+      addBtn.onclick = () => {
+        if (typeof addToCartWishlist === 'function') {
+          addToCartWishlist(product.id, addBtn);
+        } else if (typeof addToCartBoutique === 'function') {
+          addToCartBoutique(product.id, addBtn);
+        } else if (typeof addToCart === 'function') {
+          addToCart(product.id, addBtn);
+        }
+
+        triggerAddAnimation(addBtn);
+
+        setTimeout(() => {
+          closeQuickView();
+          addBtn.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Ajouter au panier`;
+        }, 600);
+      };
+    }
+  }
 
   modal.classList.add('active');
 }
 
-// Fonction pour changer l'image principale au clic sur une vignette
 function changeQuickViewImage(imgSrc, element) {
-  document.getElementById('qv-main-img').src = imgSrc;
+  const mainImg = document.getElementById('qv-main-img');
+  if (mainImg) mainImg.src = imgSrc;
+
   document.querySelectorAll('.thumb-img').forEach(el => el.classList.remove('active'));
-  element.classList.add('active');
+  if (element) element.classList.add('active');
 }
 
-// Fermer la modale
 function closeQuickView() {
-  document.getElementById('quickview-modal').classList.remove('active');
+  const modal = document.getElementById('quickview-modal');
+  if (modal) modal.classList.remove('active');
+}
+
+const yearSpan = document.getElementById('current-year');
+if (yearSpan) {
+  yearSpan.textContent = new Date().getFullYear();
+}
+
+function triggerAddAnimation(buttonElement) {
+  if (!buttonElement) return;
+
+  const originalHTML = buttonElement.innerHTML;
+  buttonElement.classList.add('btn-success-anim');
+  buttonElement.innerHTML = `<i class="fa-solid fa-check"></i> Ajouté !`;
+
+  setTimeout(() => {
+    buttonElement.classList.remove('btn-success-anim');
+    buttonElement.innerHTML = originalHTML;
+  }, 800);
 }

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Somone Tech Gear</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR GLOBALE -->
+  <header>
+    <div class="container navbar">
+      
+      <!-- LOGO SVG PREMIUM SOMONE GEAR -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+            <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14" 
+                  stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
+            <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284c7"/>
+                <stop offset="1" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          SOMONE<span class="text-cyan">.GEAR</span>
+        </div>
+      </a>
+
+      <!-- NAVIGATION -->
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="produits.html">Boutique</a></li>
+        <li><a href="wishlist.html">Favoris</a></li>
+        <li><a href="panier.html">Panier</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+
+      <!-- ACTIONS -->
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" title="Changer de thème">🌙</button>
+        
+        <a href="wishlist.html" class="icon-btn" title="Mes Favoris">
+          ❤️ <span id="wishlist-badge" class="badge">0</span>
+        </a>
+        
+        <a href="panier.html" class="icon-btn" title="Mon Panier">
+          🛒 <span id="cart-badge" class="badge">0</span>
+        </a>
+
+        <!-- BOUTON HAMBURGER MOBILE -->
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL : PAGE CONTACT -->
+  <main class="container">
+    <section class="contact-section">
+      <div class="contact-header">
+        <h1>Contactez-nous</h1>
+        <p>Une question sur un équipement, un suivi de commande ou un besoin spécifique ? Notre équipe vous répond sous 24h.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Colonne Gauche : Coordonnées -->
+        <div class="contact-info-card">
+          <h3>Nos Coordonnées</h3>
+          <p class="contact-info-desc">N'hésitez pas à nous joindre directement via nos canaux officiels ou via le formulaire.</p>
+
+          <div class="contact-detail-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <h4>Adresse</h4>
+              <p>Somone / Thiès, Sénégal</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <span class="contact-icon">✉️</span>
+            <div>
+              <h4>Email</h4>
+              <p>contact@somonegear.sn</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <span class="contact-icon">📞</span>
+            <div>
+              <h4>Téléphone & WhatsApp</h4>
+              <p>+221 77 000 00 00</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <span class="contact-icon">🕒</span>
+            <div>
+              <h4>Horaires de support</h4>
+              <p>Lundi - Samedi : 09h00 - 19h00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne Droite : Formulaire -->
+        <div class="contact-form-card">
+          <form id="contact-form" class="contact-form">
+            <div class="form-group">
+              <label for="contact-name">Nom complet</label>
+              <input type="text" id="contact-name" required placeholder="Ex. Souleymane Ba">
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Adresse Email</label>
+              <input type="email" id="contact-email" required placeholder="Ex. souleymane@exemple.com">
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Sujet</label>
+              <input type="text" id="contact-subject" required placeholder="Ex. Question sur le Clavier Mécanique RGB Pro">
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" rows="5" required placeholder="Détaillez votre demande ici..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary contact-submit-btn">Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODALE DE CONFIRMATION -->
+    <div id="custom-modal" class="modal-overlay">
+      <div class="modal-content">
+        <div id="modal-icon" class="modal-icon">ℹ️</div>
+        <h3 id="modal-title">Titre</h3>
+        <p id="modal-message">Message</p>
+        <div class="modal-actions">
+          <button id="modal-cancel-btn" class="btn-secondary" style="display:none;">Annuler</button>
+          <button id="modal-confirm-btn" class="btn-primary">OK</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-container">
+      <!-- Colonne 1 : Marque & Slogan -->
+      <div class="footer-col footer-brand-col">
+        <div class="footer-brand">
+          <div class="logo-icon">
+            <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+              <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14" 
+                    stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
+              <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            SOMONE<span>.GEAR</span>
+          </div>
+        </div>
+        <p class="footer-slogan">L'équipement de référence pour les développeurs et passionnés de tech exigeants.</p>
+      </div>
+
+      <!-- Colonne 2 : Navigation -->
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links-col">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="produits.html">Boutique</a></li>
+          <li><a href="panier.html">Panier</a></li>
+          <li><a href="wishlist.html">Favoris</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Légal & Contact -->
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul class="footer-links-col">
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Conditions d'utilisation</a></li>
+          <li><a href="contact.html">Contactez-nous</a></li>
+          <li><a href="dashboard.html">Dashboard Admin</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Barre de bas de page (Copyright) -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; <span id="current-year"></span> Somone Tech Gear. Tous droits réservés.</p>
+        <p class="footer-credit">Développé par <strong>Somone Code - Digital Solutions</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS JS -->
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

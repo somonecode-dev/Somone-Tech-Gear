@@ -40,6 +40,7 @@
       <li><a href="produits.html" class="active">Boutique</a></li>
       <li><a href="wishlist.html">Favoris</a></li>
       <li><a href="panier.html">Panier</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
 
     <!-- ACTIONS -->
@@ -131,8 +132,67 @@
     </div>
   </main>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-container">
+      <!-- Colonne 1 : Marque & Slogan -->
+      <div class="footer-col footer-brand-col">
+        <div class="footer-brand">
+          <div class="logo-icon">
+            <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+              <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14" 
+                    stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
+              <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
+              <defs>
+                <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0284c7"/>
+                  <stop offset="1" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="logo-text">
+            SOMONE<span>.GEAR</span>
+          </div>
+        </div>
+        <p class="footer-slogan">L'équipement de référence pour les développeurs et passionnés de tech exigeants.</p>
+      </div>
+
+      <!-- Colonne 2 : Navigation -->
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links-col">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="produits.html">Boutique</a></li>
+          <li><a href="panier.html">Panier</a></li>
+          <li><a href="wishlist.html">Favoris</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Légal & Contact -->
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul class="footer-links-col">
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Conditions d'utilisation</a></li>
+          <li><a href="contact.html">Contactez-nous</a></li>
+          <li><a href="dashboard.html">Dashboard Admin</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Barre de bas de page (Copyright) -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; <span id="current-year"></span> Somone Tech Gear. Tous droits réservés.</p>
+        <p class="footer-credit">Développé par <strong>Somone Code - Digital Solutions</strong></p>
+      </div>
+    </div>
+  </footer>
+
   <!-- SCRIPTS JS -->
-  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/produits.js"></script>
 </body>

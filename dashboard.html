@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Somone Tech Gear</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR GLOBALE -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+            <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14"
+                  stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
+            <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284c7"/>
+                <stop offset="1" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          SOMONE<span class="text-cyan">.GEAR</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="produits.html">Boutique</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" title="Changer de thème">🌙</button>
+
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="container dash-container">
+    <div class="dash-header">
+      <div>
+        <h1>Dashboard Administrateur</h1>
+        <p class="dash-subtitle">Gestion centralisée des produits, commandes, articles et messages</p>
+      </div>
+      <button type="button" id="refresh-all-btn" class="btn-primary">Actualiser</button>
+    </div>
+
+    <!-- STATISTIQUES RAPIDES -->
+    <section class="dash-stats">
+      <div class="dash-stat-card">
+        <span class="dash-stat-label">Produits</span>
+        <strong id="stat-products" class="dash-stat-value">0</strong>
+      </div>
+      <div class="dash-stat-card">
+        <span class="dash-stat-label">Commandes</span>
+        <strong id="stat-orders" class="dash-stat-value">0</strong>
+      </div>
+      <div class="dash-stat-card">
+        <span class="dash-stat-label">Articles</span>
+        <strong id="stat-articles" class="dash-stat-value">0</strong>
+      </div>
+      <div class="dash-stat-card">
+        <span class="dash-stat-label">Messages</span>
+        <strong id="stat-contacts" class="dash-stat-value">0</strong>
+      </div>
+    </section>
+
+    <!-- 1. GESTION DES PRODUITS (1 à 3 images) -->
+    <section class="dash-section">
+      <h2 class="section-title">Gestion des Produits</h2>
+      <form id="add-product-form" class="dash-form-grid">
+        <input type="text" id="prod-name" placeholder="Nom du produit" required>
+        <input type="number" id="prod-price" placeholder="Prix (FCFA)" min="0" required>
+        <select id="prod-category" required>
+            <option value="" disabled selected>Choisir une catégorie</option>
+            <option value="périphériques">Périphériques</option>
+            <option value="audio">Audio</option>
+            <option value="accessoires">Accessoires</option>
+            <option value="autre">Autre</option>
+        </select>
+        <input type="url" id="prod-image-1" placeholder="Image 1 (URL principale, optionnel)">
+        <input type="url" id="prod-image-2" placeholder="Image 2 (URL galerie, optionnel)">
+        <input type="url" id="prod-image-3" placeholder="Image 3 (URL galerie, optionnel)">
+        <textarea id="prod-description" placeholder="Description du produit..." required></textarea>
+        <div class="dash-form-actions">
+          <button type="submit" class="btn-primary">Ajouter le produit</button>
+        </div>
+      </form>
+
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Aperçu</th>
+              <th>Produit</th>
+              <th>Catégorie</th>
+              <th>Prix</th>
+              <th>Images</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="dash-products-body">
+            <tr><td colspan="6">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. COMMANDES -->
+    <section class="dash-section">
+      <h2 class="section-title">Commandes</h2>
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Référence</th>
+              <th>Articles</th>
+              <th>Paiement</th>
+              <th>Total</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="dash-orders-body">
+            <tr><td colspan="5">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. ARTICLES -->
+    <section class="dash-section">
+      <h2 class="section-title">Articles</h2>
+      <form id="add-article-form" class="dash-form-grid">
+        <input type="text" id="art-title" placeholder="Titre de l'article" required>
+        <input type="text" id="art-author" placeholder="Auteur" required>
+        <input type="text" id="art-category" placeholder="Catégorie (ex: Actualités)" required>
+        <input type="url" id="art-image" placeholder="URL de l'image (optionnel)">
+        <textarea id="art-content" placeholder="Contenu de l'article..." required></textarea>
+        <div class="dash-form-actions">
+          <button type="submit" class="btn-primary">Publier l'article</button>
+        </div>
+      </form>
+
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Catégorie</th>
+              <th>Auteur</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="dash-articles-body">
+            <tr><td colspan="4">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. MESSAGES DE CONTACT -->
+    <section class="dash-section">
+      <h2 class="section-title">Messages de Contact</h2>
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Sujet</th>
+              <th>Message</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="dash-contacts-body">
+            <tr><td colspan="5">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-container">
+      <div class="footer-col footer-brand-col">
+        <div class="footer-brand">
+          <div class="logo-icon">
+            <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+              <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14"
+                    stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
+              <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
+              <defs>
+                <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0284c7"/>
+                  <stop offset="1" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="logo-text">
+            SOMONE<span class="text-cyan">.GEAR</span>
+          </div>
+        </div>
+        <p class="footer-slogan">L'équipement de référence pour les développeurs et passionnés de tech exigeants.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links-col">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="produits.html">Boutique</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul class="footer-links-col">
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Conditions d'utilisation</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; <span id="current-year"></span> Somone Tech Gear. Tous droits réservés.</p>
+        <p class="footer-credit">Développé par <strong>Somone Code - Digital Solutions</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS JS -->
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
