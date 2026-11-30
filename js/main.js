@@ -59,12 +59,11 @@ window.getStoreProducts = async function (forceRefresh = false) {
 
 // Initialisation globale et gestion du state local
 document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
   updateBadges();
   initMobileMenu();
 });
 
-// 1. Mise à jour des compteurs (Badges Navbar)
+// Mise à jour des compteurs (Badges Navbar)
 function updateBadges() {
   const panier = JSON.parse(localStorage.getItem('panier')) || [];
   const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
@@ -78,25 +77,7 @@ function updateBadges() {
   if (wishlistBadge) wishlistBadge.textContent = wishlist.length;
 }
 
-// 2. Gestion du Thème (Dark / Light)
-function initTheme() {
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  const currentTheme = localStorage.getItem('theme');
-
-  if (currentTheme === 'light') {
-    document.body.classList.add('light-mode');
-  }
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      document.body.classList.toggle('light-mode');
-      const isLight = document.body.classList.contains('light-mode');
-      localStorage.setItem('theme', isLight ? 'light' : 'dark');
-    });
-  }
-}
-
-// 3. Gestion du Menu Hamburger Mobile
+// Gestion du Menu Hamburger Mobile
 function initMobileMenu() {
   const hamburgerBtn = document.getElementById('hamburger-btn');
   const navMenu = document.getElementById('nav-menu');
@@ -118,7 +99,7 @@ function initMobileMenu() {
 }
 
 // Fonction pour ouvrir la modale d'un produit
-async function openQuickView(productId) {
+async function openQuickView(productId, fromHistory = false) {
   const modal = document.getElementById('quickview-modal');
   if (!modal) return;
 
@@ -159,46 +140,55 @@ async function openQuickView(productId) {
   if (addBtn) {
     addBtn.classList.remove('btn-success-anim');
     addBtn.style.transform = 'none';
+    addBtn.onclick = null;
+    addBtn.onmouseenter = null;
+    addBtn.onmouseleave = null;
 
-    const panier = JSON.parse(localStorage.getItem('panier')) || [];
-    const cartItem = panier.find(item => String(item.id) === String(productId));
-
-    if (cartItem) {
-      addBtn.innerHTML = `<i class="fa-solid fa-check"></i> Déjà dans le panier (x${cartItem.quantite})`;
-      addBtn.style.background = 'rgba(16, 185, 129, 0.12)';
-      addBtn.style.color = '#10b981';
-      addBtn.style.border = '1px solid rgba(16, 185, 129, 0.35)';
-      addBtn.style.cursor = 'default';
-      addBtn.style.boxShadow = 'none';
-      addBtn.style.opacity = '1';
-      addBtn.onmouseenter = null;
-      addBtn.onmouseleave = null;
+    // Depuis l'historique des commandes : ni bouton "Ajouter au panier", ni badge "Déjà dans le panier"
+    if (fromHistory) {
+      addBtn.style.display = 'none';
       addBtn.style.pointerEvents = 'none';
-      addBtn.onclick = null;
+      addBtn.innerHTML = '';
     } else {
-      addBtn.style.background = '';
-      addBtn.style.color = '';
-      addBtn.style.border = '';
-      addBtn.style.cursor = 'pointer';
-      addBtn.style.pointerEvents = 'auto';
-      addBtn.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Ajouter au panier`;
+      addBtn.style.display = '';
 
-      addBtn.onclick = () => {
-        if (typeof addToCartWishlist === 'function') {
-          addToCartWishlist(product.id, addBtn);
-        } else if (typeof addToCartBoutique === 'function') {
-          addToCartBoutique(product.id, addBtn);
-        } else if (typeof addToCart === 'function') {
-          addToCart(product.id, addBtn);
-        }
+      const panier = JSON.parse(localStorage.getItem('panier')) || [];
+      const cartItem = panier.find(item => String(item.id) === String(productId));
 
-        triggerAddAnimation(addBtn);
+      if (cartItem) {
+        addBtn.innerHTML = `<i class="fa-solid fa-check"></i> Déjà dans le panier (x${cartItem.quantite})`;
+        addBtn.style.background = 'rgba(16, 185, 129, 0.12)';
+        addBtn.style.color = '#10b981';
+        addBtn.style.border = '1px solid rgba(16, 185, 129, 0.35)';
+        addBtn.style.cursor = 'default';
+        addBtn.style.boxShadow = 'none';
+        addBtn.style.opacity = '1';
+        addBtn.style.pointerEvents = 'none';
+      } else {
+        addBtn.style.background = '';
+        addBtn.style.color = '';
+        addBtn.style.border = '';
+        addBtn.style.cursor = 'pointer';
+        addBtn.style.pointerEvents = 'auto';
+        addBtn.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Ajouter au panier`;
 
-        setTimeout(() => {
-          closeQuickView();
-          addBtn.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Ajouter au panier`;
-        }, 600);
-      };
+        addBtn.onclick = () => {
+          if (typeof addToCartWishlist === 'function') {
+            addToCartWishlist(product.id, addBtn);
+          } else if (typeof addToCartBoutique === 'function') {
+            addToCartBoutique(product.id, addBtn);
+          } else if (typeof addToCart === 'function') {
+            addToCart(product.id, addBtn);
+          }
+
+          triggerAddAnimation(addBtn);
+
+          setTimeout(() => {
+            closeQuickView();
+            addBtn.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Ajouter au panier`;
+          }, 600);
+        };
+      }
     }
   }
 

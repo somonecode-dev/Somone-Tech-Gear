@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — SOMONE GEAR</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR GLOBALE -->
+  <header>
+    <div class="container navbar">
+
+      <!-- LOGO SOMONE GEAR -->
+      <a href="index.html" class="logo">
+        <div class="logo-text">
+          SOMONE<span class="text-cyan"> GEAR</span>
+        </div>
+      </a>
+
+      <!-- NAVIGATION -->
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="produits.html">Boutique</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- ACTIONS -->
+      <div class="nav-actions">
+        <a href="wishlist.html" class="icon-btn" title="Mes Favoris">
+          ❤️ <span id="wishlist-badge" class="badge">0</span>
+        </a>
+
+        <a href="panier.html" class="icon-btn" title="Mon Panier">
+          🛒 <span id="cart-badge" class="badge">0</span>
+        </a>
+
+        <!-- BOUTON HAMBURGER MOBILE -->
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- EN-TÊTE BLOG -->
+  <section class="blog-page-hero">
+    <div class="container blog-page-hero-inner">
+      <span class="blog-eyebrow">SOMONE GEAR JOURNAL</span>
+      <h1>Là où le Code Rencontre le Bon Matériel</h1>
+      <p>Des conseils pratiques, comparatifs et retours d'expérience pensés pour ceux qui créent au quotidien.</p>
+    </div>
+  </section>
+
+  <!-- CONTENU PRINCIPAL BLOG -->
+  <main class="container blog-main">
+
+    <!-- FILTRES PAR CATÉGORIE + RECHERCHE -->
+    <div class="blog-toolbar">
+      <div class="blog-search-wrap">
+        <input
+          type="search"
+          id="blog-search-input"
+          class="blog-search-input"
+          placeholder="Rechercher un article..."
+          aria-label="Rechercher un article"
+        >
+      </div>
+      <div id="blog-categories" class="blog-categories" role="tablist" aria-label="Filtrer par catégorie">
+        <button type="button" class="blog-cat-btn is-active" data-category="all">Tous</button>
+      </div>
+    </div>
+
+    <!-- LISTE COMPLÈTE DES ARTICLES -->
+    <section aria-label="Liste des articles">
+      <div id="blog-articles-grid" class="blog-articles-grid">
+        <p class="blog-status-text">Chargement des articles...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALE / PANNEAU DE LECTURE D'UN ARTICLE -->
+  <div id="blog-reader-modal" class="blog-reader-backdrop" hidden>
+    <div class="blog-reader-card" role="dialog" aria-modal="true" aria-labelledby="blog-reader-title">
+      <div class="blog-reader-header">
+        <span id="blog-reader-category" class="home-article-cat"></span>
+        <button type="button" id="close-blog-reader-btn" class="blog-reader-close" aria-label="Fermer l'article">&times;</button>
+      </div>
+      <div class="blog-reader-body">
+        <div class="blog-reader-cover-wrap">
+          <img id="blog-reader-image" src="" alt="" class="blog-reader-cover">
+        </div>
+        <div class="blog-reader-meta">
+          <span id="blog-reader-author" class="blog-reader-author"></span>
+          <span id="blog-reader-dates" class="blog-reader-dates"></span>
+        </div>
+        <h2 id="blog-reader-title" class="blog-reader-title"></h2>
+        <div id="blog-reader-content" class="blog-reader-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-container">
+      <!-- Colonne 1 : Marque & Slogan -->
+      <div class="footer-col footer-brand-col">
+        <div class="footer-brand">
+          <div class="logo-text">
+            SOMONE<span> GEAR</span>
+          </div>
+        </div>
+        <p class="footer-slogan">L'équipement de référence pour les développeurs et passionnés de tech exigeants.</p>
+      </div>
+
+      <!-- Colonne 2 : Navigation -->
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links-col">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="produits.html">Boutique</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="panier.html">Panier</a></li>
+          <li><a href="wishlist.html">Favoris</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Légal & Contact -->
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul class="footer-links-col">
+          <li><a href="contact.html">Contactez-nous</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Conditions d'utilisation</a></li>
+          <li><a href="dashboard.html">Dashboard Admin</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Barre de bas de page (Copyright) -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; <span id="current-year"></span> Somone Tech Gear. Tous droits réservés.</p>
+        <p class="footer-credit">Développé par <strong>Somone Code - Digital Solutions</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS JS -->
+  <script src="js/main.js"></script>
+  <script src="js/blog.js"></script>
+</body>
+</html>

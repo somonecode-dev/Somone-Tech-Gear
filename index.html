@@ -3,82 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Somone Tech Gear - Équipements & Accessoires Tech</title>
+  <title>SOMONE GEAR - Équipements & Accessoires </title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/swiper.css">
 </head>
 <body>
 
   <!-- NAVBAR GLOBALE -->
- <header>
-  <div class="container navbar">
-    
-    <!-- LOGO SVG PREMIUM SOMONE GEAR -->
-    <a href="index.html" class="logo">
-      <div class="logo-icon">
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
-          <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14" 
-                stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
-          <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
-          <defs>
-            <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#0284c7"/>
-              <stop offset="1" stop-color="#0f172a"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <div class="logo-text">
-        SOMONE<span class="text-cyan">.GEAR</span>
-      </div>
-    </a>
+  <header>
+    <div class="container navbar">
 
-    <!-- NAVIGATION (Ajout de id="nav-menu") -->
-    <ul class="nav-links" id="nav-menu">
-      <li><a href="index.html" class="active">Accueil</a></li>
-      <li><a href="produits.html">Boutique</a></li>
-      <li><a href="wishlist.html">Favoris</a></li>
-      <li><a href="panier.html">Panier</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-
-    <!-- ACTIONS -->
-    <div class="nav-actions">
-      <button id="theme-toggle" class="icon-btn" title="Changer de thème">🌙</button>
-      
-      <a href="wishlist.html" class="icon-btn" title="Mes Favoris">
-        ❤️ <span id="wishlist-badge" class="badge">0</span>
-      </a>
-      
-      <a href="panier.html" class="icon-btn" title="Mon Panier">
-        🛒 <span id="cart-badge" class="badge">0</span>
+      <!-- LOGO SOMONE GEAR -->
+      <a href="index.html" class="logo">
+        <div class="logo-text">
+          SOMONE<span class="text-cyan"> GEAR</span>
+        </div>
       </a>
 
-      <!-- BOUTON HAMBURGER MOBILE -->
-      <button class="hamburger-btn" id="hamburger-btn" aria-label="Ouvrir le menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <!-- NAVIGATION -->
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html" class="active">Accueil</a></li>
+        <li><a href="produits.html">Boutique</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <!-- ACTIONS -->
+      <div class="nav-actions">
+        <a href="wishlist.html" class="icon-btn" title="Mes Favoris">
+          ❤️ <span id="wishlist-badge" class="badge">0</span>
+        </a>
+
+        <a href="panier.html" class="icon-btn" title="Mon Panier">
+          🛒 <span id="cart-badge" class="badge">0</span>
+        </a>
+
+        <!-- BOUTON HAMBURGER MOBILE -->
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
     </div>
+  </header>
 
-  </div>
-</header>
+  <!-- HERO PLEINE LARGEUR SOUS LA NAVBAR (SWIPER) -->
+  <section class="hero-section hero-with-bg">
+    <div class="swiper hero-swiper">
+      <div class="swiper-wrapper">
+
+        <!-- Slide 1 -->
+        <div class="swiper-slide hero-slide" style="background-image: linear-gradient(135deg, rgba(8, 28, 44, 0.84) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(8, 145, 178, 0.35) 100%), url('images/hero-bg-image.jpg');">
+          <div class="hero-content">
+            <h1>Équipements Haute Performance pour Développeurs &amp; Creatives</h1>
+            <p>Découvrez notre sélection exclusive de périphériques, accessoires de bureau et gear conçus pour optimiser votre espace de travail.</p>
+            <a href="produits.html" class="btn-primary">Explorer la boutique</a>
+          </div>
+        </div>
+
+        <!-- Slide 2 (exemple : tu pourras remplacer l'image quand tu veux) -->
+        <div class="swiper-slide hero-slide" style="background-image: linear-gradient(135deg, rgba(8, 28, 44, 0.86) 0%, rgba(15, 23, 42, 0.74) 55%, rgba(2, 132, 199, 0.38) 100%), url('images/hero-bg.avif');">
+          <div class="hero-content">
+            <h1>Maîtrisez Votre Setup et Votre Flux de Travail</h1>
+            <p>Guides pratiques, comparatifs d'équipements et astuces concrètes pour gagner en confort et en rapidité chaque jour.</p>
+            <a href="blog.html" class="btn-primary">Découvrir le blog</a>
+          </div>
+        </div>
+
+      </div>
+      <div class="swiper-pagination hero-pagination"></div>
+      <div class="swiper-button-prev hero-prev"></div>
+      <div class="swiper-button-next hero-next"></div>
+    </div>
+  </section>
 
   <!-- CONTENU PRINCIPAL -->
   <main class="container">
-    <section class="hero-section">
-      <h1>Équipements Haute Performance pour Développeurs & Creatives</h1>
-      <p>Découvrez notre sélection exclusive de périphériques, accessoires de bureau et gear conçus pour optimiser votre espace de travail.</p>
-      <a href="produits.html" class="btn-primary">Explorer la boutique</a>
-    </section>
 
     <!-- SECTION CATALOGUE PRODUITS -->
     <section id="catalogue" class="products-section">
       <h2 class="section-title">Produits Vedettes</h2>
-      <div id="featured-products" class="products-grid">
-        <!-- Les cartes seront générées dynamiquement par JS -->
+      <div class="swiper featured-products-swiper">
+        <div id="featured-products" class="swiper-wrapper">
+          <!-- Les cartes (.swiper-slide) seront générées dynamiquement par JS -->
+        </div>
+        <div class="swiper-pagination featured-pagination"></div>
+        <div class="swiper-button-prev featured-prev"></div>
+        <div class="swiper-button-next featured-next"></div>
+      </div>
+    </section>
+
+    <!-- SECTION DERNIERS ARTICLES (BLOG) -->
+    <section id="home-blog" class="home-blog-section">
+      <div class="home-blog-header">
+        <h2 class="section-title">Derniers Articles</h2>
+        <a href="blog.html" class="btn-outline">Découvrir tous les articles</a>
+      </div>
+
+      <div id="home-articles-grid" class="home-articles-grid">
+        <!-- Cartes articles chargées dynamiquement depuis /api/articles -->
       </div>
     </section>
 
@@ -98,11 +125,11 @@
           </div>
           <!-- Infos Produit -->
           <div class="product-modal-info">
-           <span id="qv-category" class="product-badge"></span>
+            <span id="qv-category" class="product-badge"></span>
             <h2 id="qv-title"></h2>
             <p id="qv-price" class="qv-price-tag"></p>
             <p id="qv-description"></p>
-                <div class="qv-actions">
+            <div class="qv-actions">
               <button id="qv-add-btn" class="btn-primary">Ajouter au panier</button>
             </div>
           </div>
@@ -117,23 +144,8 @@
      <!-- Colonne 1 : Marque & Slogan -->
      <div class="footer-col footer-brand-col">
        <div class="footer-brand">
-         <div class="logo-icon">
-           <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-             <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
-             <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14" 
-                   stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-             <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
-             <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
-             <defs>
-               <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                 <stop stop-color="#0284c7"/>
-                 <stop offset="1" stop-color="#0f172a"/>
-               </linearGradient>
-             </defs>
-           </svg>
-         </div>
          <div class="logo-text">
-           SOMONE<span>.GEAR</span>
+           SOMONE<span> GEAR</span>
          </div>
        </div>
        <p class="footer-slogan">L'équipement de référence pour les développeurs et passionnés de tech exigeants.</p>
@@ -145,6 +157,7 @@
        <ul class="footer-links-col">
          <li><a href="index.html">Accueil</a></li>
          <li><a href="produits.html">Boutique</a></li>
+         <li><a href="blog.html">Blog</a></li>
          <li><a href="panier.html">Panier</a></li>
          <li><a href="wishlist.html">Favoris</a></li>
        </ul>
@@ -154,9 +167,9 @@
      <div class="footer-col">
        <h4>Informations</h4>
        <ul class="footer-links-col">
+         <li><a href="contact.html">Contactez-nous</a></li>
          <li><a href="#">Politique de confidentialité</a></li>
          <li><a href="#">Conditions d'utilisation</a></li>
-         <li><a href="contact.html">Contactez-nous</a></li>
          <li><a href="dashboard.html">Dashboard Admin</a></li>
        </ul>
      </div>
@@ -172,6 +185,7 @@
  </footer>
 
   <!-- SCRIPTS JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/index.js"></script>
 </body>

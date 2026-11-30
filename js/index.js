@@ -1,8 +1,15 @@
 const INDEX_API_PRODUCTS_URL = 'https://somone-tech-gear-backend.onrender.com/api/products';
+const INDEX_API_ARTICLES_URL = 'https://somone-tech-gear-backend.onrender.com/api/articles';
 let featuredSourceProducts = [];
+let featuredSourceArticles = [];
+let featuredProductsSwiperInstance = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
-  await loadAndRenderFeaturedProducts();
+  await Promise.all([
+    loadAndRenderFeaturedProducts(),
+    loadHomeArticles()
+  ]);
+  initSwipers();
 });
 
 function normalizeHomeProduct(raw) {
@@ -73,12 +80,14 @@ function renderFeaturedProducts() {
     return;
   }
 
+  const MAX_FEATURED_PRODUCTS = 8; // Nombre de produits en vedette
+
   let featured = featuredSourceProducts.filter(p => p.vedette);
 
   if (featured.length === 0) {
-    featured = featuredSourceProducts.slice(0, 4);
+    featured = featuredSourceProducts.slice(0, MAX_FEATURED_PRODUCTS);
   } else {
-    featured = featured.slice(0, 4);
+    featured = featured.slice(0, MAX_FEATURED_PRODUCTS);
   }
 
   const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
@@ -89,7 +98,7 @@ function renderFeaturedProducts() {
     const isFav = wishlist.some(itemId => String(itemId) === String(product.id));
 
     return `
-      <div class="product-card">
+      <div class="product-card swiper-slide">
         <div class="product-image-container">
           <span class="product-category">${product.category}</span>
           <button class="fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlist('${safeId}')" title="Favoris">
@@ -155,7 +164,135 @@ function toggleWishlist(productId) {
   localStorage.setItem('wishlist', JSON.stringify(wishlist));
 
   renderFeaturedProducts();
+  initSwipers();
   if (typeof updateBadges === 'function') {
     updateBadges();
+  }
+}
+
+// --- ARTICLES SUR LA PAGE D'ACCUEIL ---
+function formatHomeDate(isoDate) {
+  if (!isoDate) return '';
+  const d = new Date(isoDate);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+// fonction pour échapper les caractères spéciaux dans le texte HTML
+function escapeText(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// fonction pour charger les derniers articles sur la page d'accueil
+async function loadHomeArticles() {
+  const grid = document.getElementById('home-articles-grid');
+  if (!grid) return;
+
+  try {
+    const res = await fetch(INDEX_API_ARTICLES_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (data.articles || []);
+    const latestThree = list.slice(0, 3);
+
+    if (latestThree.length === 0) {
+      grid.innerHTML = `<p class="home-article-excerpt">Aucun article disponible pour le moment.</p>`;
+      return;
+    }
+
+    grid.innerHTML = latestThree.map((art) => {
+      const id = encodeURIComponent(String(art._id || art.id));
+      const title = escapeText(art.title || 'Sans titre');
+      const category = escapeText(art.category || 'Actualités');
+      const author = escapeText(art.author || 'Somone Dev');
+      const role = art.authorRole ? ` • ${escapeText(art.authorRole)}` : '';
+      const rawContent = String(art.content || '');
+      const excerpt = escapeText(
+        rawContent.length > 125 ? `${rawContent.slice(0, 125).trim()}...` : rawContent
+      );
+      const image = escapeText(art.image || 'images/hero-setup.jpg');
+      const dateLabel = escapeText(formatHomeDate(art.updatedAt || art.createdAt));
+
+      return `
+        <article class="home-article-card">
+          <img
+            src="${image}"
+            alt="${title}"
+            class="home-article-thumb"
+            onerror="this.src='images/hero-bg.avif';"
+          >
+          <div class="home-article-body">
+            <div class="home-article-meta">
+              <span class="home-article-cat">${category}</span>
+              <span>${dateLabel}</span>
+            </div>
+            <h3 class="home-article-title">${title}</h3>
+            <p class="home-article-excerpt">${excerpt}</p>
+            <div class="home-article-footer">
+              <span class="home-article-author"><strong>${author}</strong>${role}</span>
+              <a href="blog.html?article=${id}" class="home-article-btn">Voir plus</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  } catch (err) {
+    console.error('Erreur chargement articles accueil :', err);
+    grid.innerHTML = `<p class="home-article-excerpt">Impossible de charger les articles pour le moment.</p>`;
+  }
+}
+
+// Initialisation des sliders Swiper (Hero + Produits Vedettes)
+function initSwipers() {
+  if (typeof Swiper === 'undefined') return;
+
+  if (document.querySelector('.hero-swiper')) {
+    new Swiper('.hero-swiper', {
+      loop: true,
+      speed: 650,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false
+      },
+      pagination: {
+        el: '.hero-pagination',
+        clickable: true
+      },
+      navigation: {
+        nextEl: '.hero-next',
+        prevEl: '.hero-prev'
+      }
+    });
+  }
+
+  if (document.querySelector('.featured-products-swiper')) {
+    if (featuredProductsSwiperInstance) {
+      featuredProductsSwiperInstance.destroy(true, true);
+    }
+
+    featuredProductsSwiperInstance = new Swiper('.featured-products-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 18,
+      pagination: {
+        el: '.featured-pagination',
+        clickable: true
+      },
+      navigation: {
+        nextEl: '.featured-next',
+        prevEl: '.featured-prev'
+      },
+      breakpoints: {
+        640: { slidesPerView: 2, spaceBetween: 20 },
+        1024: { slidesPerView: 4, spaceBetween: 24 }
+      }
+    });
   }
 }

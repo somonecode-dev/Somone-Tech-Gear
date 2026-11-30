@@ -1,0 +1,124 @@
+/* --- SWIPER HERO & PRODUITS VEDETTES --- */
+.hero-section.hero-with-bg {
+  padding: 0;
+  display: block;
+  min-height: 360px;
+  background: #081c2c;
+}
+
+.hero-swiper {
+  width: 100%;
+  min-height: 360px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.hero-slide {
+  width: 100%;
+  height: auto;
+  min-height: 360px;
+  box-sizing: border-box;
+  padding: 76px 20px 48px;
+  background-color: #081c2c;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-swiper .swiper-button-prev,
+.hero-swiper .swiper-button-next,
+.featured-products-swiper .swiper-button-prev,
+.featured-products-swiper .swiper-button-next {
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.55);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+}
+
+.hero-swiper .swiper-button-prev::after,
+.hero-swiper .swiper-button-next::after,
+.featured-products-swiper .swiper-button-prev::after,
+.featured-products-swiper .swiper-button-next::after {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 1;
+}
+
+.hero-swiper .swiper-pagination-bullet-active,
+.featured-products-swiper .swiper-pagination-bullet-active {
+  background: var(--accent-blue, #0284c7);
+}
+
+.featured-products-swiper {
+  padding-bottom: 42px;
+}
+
+.featured-products-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.featured-products-swiper .product-card {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .hero-slide {
+    min-height: 360px;
+    padding: 72px 38px 48px;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 1.45rem;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .hero-content p {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+
+  .hero-content .btn-primary {
+    margin-top: 0;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .hero-swiper .swiper-button-prev,
+  .hero-swiper .swiper-button-next {
+    width: 28px;
+    height: 28px;
+  }
+
+  .hero-swiper .swiper-button-prev {
+    left: 6px;
+  }
+
+  .hero-swiper .swiper-button-next {
+    right: 6px;
+  }
+
+  .hero-swiper .swiper-button-prev::after,
+  .hero-swiper .swiper-button-next::after {
+    font-size: 12px;
+  }
+}

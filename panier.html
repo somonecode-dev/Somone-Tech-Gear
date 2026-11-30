@@ -3,57 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon Panier - SOMONE.GEAR</title>
+  <title>Mon Panier - SOMONE GEAR</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- NAVBAR GLOBALE -->
   <header>
     <div class="container navbar">
+
+      <!-- LOGO SOMONE GEAR -->
       <a href="index.html" class="logo">
-        <div class="logo-icon">
-          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
-            <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14" 
-                  stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
-            <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
-            <defs>
-              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#0284c7"/>
-                <stop offset="1" stop-color="#0f172a"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
         <div class="logo-text">
-          SOMONE<span class="text-cyan">.GEAR</span>
+          SOMONE<span class="text-cyan"> GEAR</span>
         </div>
       </a>
 
+      <!-- NAVIGATION -->
       <ul class="nav-links" id="nav-menu">
         <li><a href="index.html">Accueil</a></li>
         <li><a href="produits.html">Boutique</a></li>
-        <li><a href="wishlist.html">Favoris</a></li>
-        <li><a href="panier.html" class="active">Panier</a></li>
+        <li><a href="blog.html">Blog</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
 
+      <!-- ACTIONS -->
       <div class="nav-actions">
-        <button id="theme-toggle" class="icon-btn" title="Changer de thème">🌙</button>
         <a href="wishlist.html" class="icon-btn" title="Mes Favoris">
           ❤️ <span id="wishlist-badge" class="badge">0</span>
         </a>
+
         <a href="panier.html" class="icon-btn" title="Mon Panier">
           🛒 <span id="cart-badge" class="badge">0</span>
         </a>
-        <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">
+
+        <!-- BOUTON HAMBURGER MOBILE -->
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Ouvrir le menu">
           <span></span>
           <span></span>
           <span></span>
         </button>
       </div>
+
     </div>
   </header>
 
@@ -83,7 +74,7 @@
           <span>Total</span>
           <span id="summary-total">0 FCFA</span>
         </div>
-        <button class="checkout-btn" id="checkout-btn" onclick="processCheckout()">
+        <button class="checkout-btn" id="checkout-btn" onclick="openCheckoutModal()">
           Passer la commande
         </button>
         <button class="clear-cart-btn" onclick="clearCart()">
@@ -114,6 +105,97 @@
      </div>
     </div>
 
+    <!-- MODALE FORMULAIRE DE COMMANDE -->
+    <div id="checkout-modal" class="modal-overlay">
+      <div class="modal-content checkout-modal-content">
+        <button type="button" class="modal-close-btn" onclick="closeCheckoutModal()" aria-label="Fermer">&times;</button>
+        <div class="checkout-modal-header">
+          <div class="modal-icon">📦</div>
+          <h3>Finaliser la commande</h3>
+          <p>Renseignez vos informations de livraison et votre mode de paiement.</p>
+        </div>
+
+        <div class="checkout-summary-box" id="checkout-summary-box">
+          <!-- Rempli dynamiquement par JS -->
+        </div>
+
+        <form id="checkout-form" class="checkout-form" autocomplete="off" onsubmit="submitCheckoutOrder(event)">
+          <div class="form-group">
+            <label for="shipping-address">Adresse de livraison *</label>
+            <input
+              type="text"
+              id="shipping-address"
+              name="address"
+              placeholder="Ex. Route de la Somone, quartier..."
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="checkout-row-2">
+            <div class="form-group">
+              <label for="shipping-city">Ville *</label>
+              <input
+                type="text"
+                id="shipping-city"
+                name="city"
+                placeholder="Ex. Mbour, Thiès..."
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="shipping-country">Pays *</label>
+              <input
+                type="text"
+                id="shipping-country"
+                name="country"
+                value="Sénégal"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Mode de paiement *</label>
+            <div class="payment-cards-grid" role="radiogroup" aria-label="Mode de paiement">
+              <label class="payment-card active" data-payment-group="mobile">
+                <input type="radio" name="paymentCategory" value="mobile" checked onchange="handlePaymentModeUI()">
+                <span class="payment-card-title">📱 Mobile Money</span>
+                <span class="payment-card-sub" id="mobile-provider-label">Wave</span>
+              </label>
+
+              <label class="payment-card" data-payment-group="card">
+                <input type="radio" name="paymentCategory" value="card" onchange="handlePaymentModeUI()">
+                <span class="payment-card-title">💳 Carte bancaire</span>
+                <span class="payment-card-sub">Visa / Mastercard</span>
+              </label>
+
+              <label class="payment-card" data-payment-group="delivery">
+                <input type="radio" name="paymentCategory" value="delivery" onchange="handlePaymentModeUI()">
+                <span class="payment-card-title">🚚 À la livraison</span>
+                <span class="payment-card-sub">Espèces</span>
+              </label>
+            </div>
+
+            <div class="mobile-provider-switch" id="mobile-provider-switch">
+              <button type="button" class="provider-pill active" data-provider="Wave" onclick="selectMobileProvider('Wave')">Wave</button>
+              <button type="button" class="provider-pill" data-provider="Orange Money" onclick="selectMobileProvider('Orange Money')">Orange Money</button>
+            </div>
+
+            <input type="hidden" id="payment-method" name="paymentMethod" value="Wave">
+          </div>
+
+          <div class="checkout-actions">
+            <button type="button" class="modal-btn btn-secondary" onclick="closeCheckoutModal()">Annuler</button>
+            <button type="submit" class="btn-primary checkout-submit-btn">Confirmer la commande</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- MODALE APERÇU PRODUIT -->
     <div id="quickview-modal" class="modal-overlay">
       <div class="modal-content product-modal-content">
@@ -138,10 +220,6 @@
               <button id="qv-add-btn" class="btn-primary">Ajouter au panier</button>
             </div>
           </div>
-            </div>
-          </div>
-            </div>
-          </div>
        </div>
       </div>
     </div>
@@ -152,23 +230,8 @@
       <!-- Colonne 1 : Marque & Slogan -->
       <div class="footer-col footer-brand-col">
         <div class="footer-brand">
-          <div class="logo-icon">
-            <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
-              <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14" 
-                    stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
-              <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
-              <defs>
-                <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#0284c7"/>
-                  <stop offset="1" stop-color="#0f172a"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
           <div class="logo-text">
-            SOMONE<span>.GEAR</span>
+            SOMONE<span> GEAR</span>
           </div>
         </div>
         <p class="footer-slogan">L'équipement de référence pour les développeurs et passionnés de tech exigeants.</p>
@@ -180,6 +243,7 @@
         <ul class="footer-links-col">
           <li><a href="index.html">Accueil</a></li>
           <li><a href="produits.html">Boutique</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="panier.html">Panier</a></li>
           <li><a href="wishlist.html">Favoris</a></li>
         </ul>
@@ -189,9 +253,9 @@
       <div class="footer-col">
         <h4>Informations</h4>
         <ul class="footer-links-col">
+          <li><a href="contact.html">Contactez-nous</a></li>
           <li><a href="#">Politique de confidentialité</a></li>
           <li><a href="#">Conditions d'utilisation</a></li>
-          <li><a href="contact.html">Contactez-nous</a></li>
           <li><a href="dashboard.html">Dashboard Admin</a></li>
         </ul>
       </div>

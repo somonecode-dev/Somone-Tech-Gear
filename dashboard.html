@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Admin - Somone Tech Gear</title>
+  <title>Dashboard Admin - SOMONE GEAR</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 
@@ -12,35 +13,19 @@
   <header>
     <div class="container navbar">
       <a href="index.html" class="logo">
-        <div class="logo-icon">
-          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
-            <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14"
-                  stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
-            <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
-            <defs>
-              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#0284c7"/>
-                <stop offset="1" stop-color="#0f172a"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
         <div class="logo-text">
-          SOMONE<span class="text-cyan">.GEAR</span>
+          SOMONE<span class="text-cyan"> GEAR</span>
         </div>
       </a>
 
       <ul class="nav-links" id="nav-menu">
         <li><a href="index.html">Accueil</a></li>
         <li><a href="produits.html">Boutique</a></li>
+        <li><a href="blog.html">Blog</a></li>
         <li><a href="dashboard.html" class="active">Dashboard</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button id="theme-toggle" class="icon-btn" title="Changer de thème">🌙</button>
-
         <button class="hamburger-btn" id="hamburger-btn" aria-label="Ouvrir le menu">
           <span></span>
           <span></span>
@@ -52,147 +37,365 @@
 
   <!-- CONTENU PRINCIPAL -->
   <main class="container dash-container">
-    <div class="dash-header">
-      <div>
-        <h1>Dashboard Administrateur</h1>
-        <p class="dash-subtitle">Gestion centralisée des produits, commandes, articles et messages</p>
+    <div class="dash-layout">
+     <!-- SIDEBAR GAUCHE -->
+     <aside id="dash-sidebar" class="dash-sidebar" aria-label="Navigation du dashboard">
+  <div class="dash-sidebar-top">
+    <span class="dash-sidebar-title">Navigation</span>
+    <button
+      type="button"
+      id="toggle-sidebar-btn"
+      class="dash-sidebar-toggle"
+      aria-label="Réduire ou agrandir la navigation"
+      data-tooltip="Réduire / Agrandir"
+    >
+      ☰
+    </button>
+  </div>
+
+  <nav class="dash-nav">
+    <a href="#section-stats" class="dash-nav-link active" data-tooltip="Vue d'ensemble">
+      <span class="dash-nav-icon" aria-hidden="true">📊</span>
+      <span class="dash-nav-label">Vue d'ensemble</span>
+    </a>
+    <a href="#section-produits" class="dash-nav-link" data-tooltip="Produits">
+      <span class="dash-nav-icon" aria-hidden="true">📦</span>
+      <span class="dash-nav-label">Produits</span>
+    </a>
+    <a href="#section-commandes" class="dash-nav-link" data-tooltip="Commandes">
+      <span class="dash-nav-icon" aria-hidden="true">🛒</span>
+      <span class="dash-nav-label">Commandes</span>
+    </a>
+    <a href="#section-articles" class="dash-nav-link" data-tooltip="Articles">
+      <span class="dash-nav-icon" aria-hidden="true">📝</span>
+      <span class="dash-nav-label">Articles</span>
+    </a>
+    <a href="#section-messages" class="dash-nav-link" data-tooltip="Messages">
+      <span class="dash-nav-icon" aria-hidden="true">✉️</span>
+      <span class="dash-nav-label">Messages</span>
+    </a>
+  </nav>
+</aside>
+
+     <!-- CONTENU PRINCIPAL À DROITE -->
+     <div class="dash-main-content">
+     <div id="section-stats" class="dash-hero-banner">
+      <div class="dash-header">
+        <div>
+          <h1>Dashboard Administrateur</h1>
+          <p class="dash-subtitle">Gestion centralisée des produits, commandes, articles et messages</p>
+        </div>
+        <button type="button" id="refresh-all-btn" class="btn-primary">Actualiser</button>
       </div>
-      <button type="button" id="refresh-all-btn" class="btn-primary">Actualiser</button>
+
+      <!-- STATISTIQUES RAPIDES -->
+      <section class="dash-stats">
+        <div class="dash-stat-card">
+          <span class="dash-stat-label">Produits</span>
+          <strong id="stat-products" class="dash-stat-value">0</strong>
+        </div>
+        <div class="dash-stat-card">
+          <span class="dash-stat-label">Commandes</span>
+          <strong id="stat-orders" class="dash-stat-value">0</strong>
+        </div>
+        <div class="dash-stat-card">
+          <span class="dash-stat-label">Articles</span>
+          <strong id="stat-articles" class="dash-stat-value">0</strong>
+        </div>
+        <div class="dash-stat-card">
+          <span class="dash-stat-label">Messages</span>
+          <strong id="stat-contacts" class="dash-stat-value">0</strong>
+        </div>
+      </section>
+     </div>
+
+     <!-- 1. GESTION DES PRODUITS (1 à 3 images + Stock + Édition) -->
+     <section id="section-produits" class="dash-section">
+       <h2 class="section-title">Gestion des Produits</h2>
+       <form id="add-product-form" class="dash-form-grid">
+         <input type="hidden" id="prod-edit-id" value="">
+         <input type="text" id="prod-name" placeholder="Nom du produit" required>
+         <input type="number" id="prod-price" placeholder="Prix (FCFA)" min="0" required>
+         <input type="number" id="prod-stock" placeholder="Stock (défaut : 10)" min="0">
+         <select id="prod-category" required>
+           <option value="" disabled selected>Choisir une catégorie</option>
+           <option value="périphériques">Périphériques</option>
+           <option value="audio">Audio</option>
+           <option value="accessoires">Accessoires</option>
+           <option value="autre">Autre</option>
+         </select>
+
+          <!-- 3 emplacements images : glisser-déposer, clic galerie/fichiers ou URL -->
+         <div class="prod-image-slots">
+           <div class="prod-dropzone" data-slot="1">
+             <input type="file" id="prod-file-1" accept="image/*" hidden>
+             <div class="dropzone-preview" id="dropzone-preview-1">
+               <span>📷 Image 1 (principale) — Glisser ou cliquer</span>
+             </div>
+             <button type="button" class="dropzone-clear-btn" id="dropzone-clear-1" title="Supprimer l'image 1" aria-label="Supprimer l'image 1" hidden>🗑️</button>
+             <input type="text" id="prod-image-1" placeholder="Ou coller l'URL de l'image 1">
+           </div>
+
+           <div class="prod-dropzone" data-slot="2">
+             <input type="file" id="prod-file-2" accept="image/*" hidden>
+             <div class="dropzone-preview" id="dropzone-preview-2">
+               <span>🖼️ Image 2 (galerie) — Glisser ou cliquer</span>
+             </div>
+             <button type="button" class="dropzone-clear-btn" id="dropzone-clear-2" title="Supprimer l'image 2" aria-label="Supprimer l'image 2" hidden>🗑️</button>
+             <input type="text" id="prod-image-2" placeholder="Ou coller l'URL de l'image 2">
+           </div>
+
+           <div class="prod-dropzone" data-slot="3">
+             <input type="file" id="prod-file-3" accept="image/*" hidden>
+             <div class="dropzone-preview" id="dropzone-preview-3">
+               <span>🖼️ Image 3 (galerie) — Glisser ou cliquer</span>
+             </div>
+             <button type="button" class="dropzone-clear-btn" id="dropzone-clear-3" title="Supprimer l'image 3" aria-label="Supprimer l'image 3" hidden>🗑️</button>
+             <input type="text" id="prod-image-3" placeholder="Ou coller l'URL de l'image 3">
+           </div>
+         </div>
+
+         <textarea id="prod-description" placeholder="Description du produit..." required></textarea>
+
+         <div class="dash-form-actions">
+           <button type="submit" id="prod-submit-btn" class="btn-primary">Ajouter le produit</button>
+           <button type="button" id="prod-cancel-edit-btn" class="dash-btn-secondary" hidden>Annuler la modification</button>
+         </div>
+       </form>
+
+       <div class="dash-table-wrap">
+         <table class="dash-table">
+           <thead>
+             <tr>
+               <th>Aperçu</th>
+               <th>Produit</th>
+               <th>Catégorie</th>
+               <th>Prix</th>
+               <th>Stock</th>
+               <th>Images</th>
+               <th>Actions</th>
+             </tr>
+           </thead>
+           <tbody id="dash-products-body">
+             <tr><td colspan="7">Chargement...</td></tr>
+           </tbody>
+         </table>
+       </div>
+     </section>
+
+       <!-- Modale confirmation suppression produit -->
+      <div id="delete-product-modal" class="dash-modal-backdrop" hidden>
+        <div class="dash-modal-card dash-confirm-card" role="dialog" aria-modal="true" aria-labelledby="delete-product-title">
+          <div class="dash-modal-header">
+            <h3 id="delete-product-title">Confirmer la suppression</h3>
+            <button type="button" id="close-delete-product-btn" class="dash-modal-close" aria-label="Fermer">✕</button>
+          </div>
+          <div class="dash-modal-body">
+            <p id="delete-product-message" class="dash-confirm-text">
+              Voulez-vous vraiment supprimer ce produit ? Cette action est irréversible.
+            </p>
+            <div class="dash-confirm-actions">
+              <button type="button" id="cancel-delete-product-btn" class="dash-btn-secondary">Annuler</button>
+              <button type="button" id="confirm-delete-product-btn" class="dash-delete-btn dash-confirm-delete-btn">
+                Oui, supprimer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     <!-- 2. COMMANDES -->
+     <section id="section-commandes" class="dash-section">
+       <h2 class="section-title">Commandes</h2>
+       <div class="dash-table-wrap">
+         <table class="dash-table">
+           <thead>
+             <tr>
+               <th>Référence</th>
+               <th>Articles</th>
+               <th>Adresse</th>
+               <th>Ville</th>
+               <th>Pays</th>
+               <th>Paiement</th>
+               <th>Total</th>
+               <th>Statut</th>
+               <th>Détails</th>
+             </tr>
+           </thead>
+           <tbody id="dash-orders-body">
+             <tr><td colspan="9">Chargement...</td></tr>
+           </tbody>
+         </table>
+       </div>
+      </section>
+
+      <!-- Modale consultation détaillée commande -->
+      <div id="order-detail-modal" class="dash-modal-backdrop" hidden>
+        <div class="dash-modal-card" role="dialog" aria-modal="true" aria-labelledby="order-detail-title">
+          <div class="dash-modal-header">
+            <h3 id="order-detail-title">Détail de la commande</h3>
+            <button type="button" id="close-order-detail-btn" class="dash-modal-close" aria-label="Fermer">✕</button>
+          </div>
+          <div id="order-detail-body" class="dash-modal-body"></div>
+        </div>
+      </div>
+
+
+     <!-- 3. ARTICLES -->
+     <section id="section-articles" class="dash-section">
+       <h2 class="section-title">Articles</h2>
+       <form id="add-article-form" class="dash-form-grid">
+         <input type="text" id="art-title" placeholder="Titre de l'article" required>
+         <input type="text" id="art-author" placeholder="Auteur" required>
+         <input type="text" id="art-author-role" placeholder="Statut / rôle de l'auteur (ex: Développeur Full-Stack, PDG...)">
+         <input type="text" id="art-category" placeholder="Catégorie (ex: Actualités)" required>
+         <div class="art-image-box">
+          <div class="prod-dropzone art-dropzone" data-art-slot="1">
+           <input type="file" id="art-file-1" accept="image/*" hidden>
+           <div class="dropzone-preview" id="art-dropzone-preview-1">
+             <span>🖼️ Image de l'article — Glisser ou cliquer</span>
+           </div>
+           <button type="button" class="dropzone-clear-btn" id="art-dropzone-clear-1" title="Supprimer l'image" aria-label="Supprimer l'image" hidden>🗑️</button>
+           <input type="text" id="art-image" placeholder="Ou coller l'URL de l'image (optionnel)">
+          </div>
+         </div>
+         <textarea id="art-content" placeholder="Contenu de l'article..." required></textarea>
+         <div class="dash-form-actions">
+           <button type="submit" class="btn-primary">Publier l'article</button>
+         </div>
+       </form>
+
+       <div class="dash-table-wrap">
+         <table class="dash-table">
+           <thead>
+             <tr>
+               <th>Titre</th>
+               <th>Catégorie</th>
+               <th>Auteur</th>
+               <th>Actions</th>
+             </tr>
+           </thead>
+           <tbody id="dash-articles-body">
+             <tr><td colspan="4">Chargement...</td></tr>
+           </tbody>
+         </table>
+       </div>
+     </section>
+
+       <!-- Modale détail & modification article -->
+       <div id="article-detail-modal" class="dash-modal-backdrop" hidden>
+         <div class="dash-modal-card art-modal-card" role="dialog" aria-modal="true" aria-labelledby="art-modal-title">
+           <div class="dash-modal-header">
+             <h3 id="art-modal-title">Détails de l'article</h3>
+             <div class="art-modal-header-actions">
+               <button type="button" id="art-toggle-edit-btn" class="dash-btn-secondary">Modifier</button>
+               <button type="button" id="close-article-modal-btn" class="dash-modal-close" aria-label="Fermer">✕</button>
+             </div>
+           </div>
+
+           <div class="dash-modal-body">
+             <!-- Mode lecture -->
+             <div id="art-view-mode">
+               <div class="art-view-cover-wrap">
+                 <img id="art-view-image" src="" alt="Aperçu article" class="art-view-cover">
+               </div>
+               <div class="art-view-meta">
+                 <span id="art-view-category" class="art-badge"></span>
+                 <span id="art-view-author" class="art-meta-author"></span>
+               </div>
+               <div id="art-view-dates" class="art-view-dates"></div>
+               <h4 id="art-view-title" class="art-view-heading"></h4>
+               <div id="art-view-content" class="art-view-content"></div>
+             </div>
+
+             <!-- Mode modification -->
+             <form id="edit-article-form" class="art-edit-form" hidden>
+              <input type="hidden" id="edit-art-id">
+
+               <label class="art-field-label" for="edit-art-title">Titre</label>
+               <input type="text" id="edit-art-title" required>
+
+               <div class="art-edit-row">
+                 <div>
+                   <label class="art-field-label" for="edit-art-author">Auteur</label>
+                   <input type="text" id="edit-art-author" required>
+                 </div>
+                 <div>
+                   <label class="art-field-label" for="edit-art-author-role">Statut de l'auteur</label>
+                   <input type="text" id="edit-art-author-role" placeholder="Ex: Développeur Full-Stack, PDG...">
+                 </div>
+                 <div>
+                   <label class="art-field-label" for="edit-art-category">Catégorie</label>
+                   <input type="text" id="edit-art-category" required>
+                 </div>
+               </div>
+
+               <label class="art-field-label">Image de l'article</label>
+               <div class="prod-dropzone art-dropzone" data-art-slot="2">
+                 <input type="file" id="art-file-2" accept="image/*" hidden>
+                 <div class="dropzone-preview" id="art-dropzone-preview-2">
+                   <span>🖼️ Image de l'article — Glisser ou cliquer</span>
+                 </div>
+                 <button type="button" class="dropzone-clear-btn" id="art-dropzone-clear-2" title="Supprimer l'image" aria-label="Supprimer l'image" hidden>🗑️</button>
+                 <input type="text" id="edit-art-image" placeholder="Ou coller l'URL de l'image">
+               </div>
+
+               <label class="art-field-label" for="edit-art-content">Contenu</label>
+               <textarea id="edit-art-content" rows="6" required></textarea>
+
+               <div class="dash-confirm-actions">
+                 <button type="button" id="cancel-edit-article-btn" class="dash-btn-secondary">Annuler</button>
+                 <button type="submit" class="btn-primary">Enregistrer les modifications</button>
+               </div>
+             </form>
+           </div>
+         </div>
+       </div>
+
+       <!-- Modale confirmation suppression article -->
+       <div id="delete-article-modal" class="dash-modal-backdrop" hidden>
+         <div class="dash-modal-card dash-confirm-card" role="dialog" aria-modal="true" aria-labelledby="delete-article-title">
+           <div class="dash-modal-header">
+             <h3 id="delete-article-title">Confirmer la suppression</h3>
+             <button type="button" id="close-delete-article-btn" class="dash-modal-close" aria-label="Fermer">✕</button>
+           </div>
+           <div class="dash-modal-body">
+             <p id="delete-article-message" class="dash-confirm-text">
+               Voulez-vous vraiment supprimer cet article ? Cette action est irréversible.
+             </p>
+             <div class="dash-confirm-actions">
+               <button type="button" id="cancel-delete-article-btn" class="dash-btn-secondary">Annuler</button>
+               <button type="button" id="confirm-delete-article-btn" class="dash-delete-btn dash-confirm-delete-btn">
+                 Oui, supprimer
+               </button>
+             </div>
+           </div>
+         </div>
+       </div>
+
+       
+     <!-- 4. MESSAGES DE CONTACT -->
+     <section id="section-messages" class="dash-section">
+       <h2 class="section-title">Messages de Contact</h2>
+       <div class="dash-table-wrap">
+         <table class="dash-table">
+           <thead>
+             <tr>
+               <th>Nom</th>
+               <th>Email</th>
+               <th>Sujet</th>
+               <th>Message</th>
+               <th>Action</th>
+             </tr>
+           </thead>
+           <tbody id="dash-contacts-body">
+             <tr><td colspan="5">Chargement...</td></tr>
+           </tbody>
+         </table>
+       </div>
+     </section>
+     </div>
     </div>
-
-    <!-- STATISTIQUES RAPIDES -->
-    <section class="dash-stats">
-      <div class="dash-stat-card">
-        <span class="dash-stat-label">Produits</span>
-        <strong id="stat-products" class="dash-stat-value">0</strong>
-      </div>
-      <div class="dash-stat-card">
-        <span class="dash-stat-label">Commandes</span>
-        <strong id="stat-orders" class="dash-stat-value">0</strong>
-      </div>
-      <div class="dash-stat-card">
-        <span class="dash-stat-label">Articles</span>
-        <strong id="stat-articles" class="dash-stat-value">0</strong>
-      </div>
-      <div class="dash-stat-card">
-        <span class="dash-stat-label">Messages</span>
-        <strong id="stat-contacts" class="dash-stat-value">0</strong>
-      </div>
-    </section>
-
-    <!-- 1. GESTION DES PRODUITS (1 à 3 images) -->
-    <section class="dash-section">
-      <h2 class="section-title">Gestion des Produits</h2>
-      <form id="add-product-form" class="dash-form-grid">
-        <input type="text" id="prod-name" placeholder="Nom du produit" required>
-        <input type="number" id="prod-price" placeholder="Prix (FCFA)" min="0" required>
-        <select id="prod-category" required>
-            <option value="" disabled selected>Choisir une catégorie</option>
-            <option value="périphériques">Périphériques</option>
-            <option value="audio">Audio</option>
-            <option value="accessoires">Accessoires</option>
-            <option value="autre">Autre</option>
-        </select>
-        <input type="url" id="prod-image-1" placeholder="Image 1 (URL principale, optionnel)">
-        <input type="url" id="prod-image-2" placeholder="Image 2 (URL galerie, optionnel)">
-        <input type="url" id="prod-image-3" placeholder="Image 3 (URL galerie, optionnel)">
-        <textarea id="prod-description" placeholder="Description du produit..." required></textarea>
-        <div class="dash-form-actions">
-          <button type="submit" class="btn-primary">Ajouter le produit</button>
-        </div>
-      </form>
-
-      <div class="dash-table-wrap">
-        <table class="dash-table">
-          <thead>
-            <tr>
-              <th>Aperçu</th>
-              <th>Produit</th>
-              <th>Catégorie</th>
-              <th>Prix</th>
-              <th>Images</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="dash-products-body">
-            <tr><td colspan="6">Chargement...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 2. COMMANDES -->
-    <section class="dash-section">
-      <h2 class="section-title">Commandes</h2>
-      <div class="dash-table-wrap">
-        <table class="dash-table">
-          <thead>
-            <tr>
-              <th>Référence</th>
-              <th>Articles</th>
-              <th>Paiement</th>
-              <th>Total</th>
-              <th>Statut</th>
-            </tr>
-          </thead>
-          <tbody id="dash-orders-body">
-            <tr><td colspan="5">Chargement...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 3. ARTICLES -->
-    <section class="dash-section">
-      <h2 class="section-title">Articles</h2>
-      <form id="add-article-form" class="dash-form-grid">
-        <input type="text" id="art-title" placeholder="Titre de l'article" required>
-        <input type="text" id="art-author" placeholder="Auteur" required>
-        <input type="text" id="art-category" placeholder="Catégorie (ex: Actualités)" required>
-        <input type="url" id="art-image" placeholder="URL de l'image (optionnel)">
-        <textarea id="art-content" placeholder="Contenu de l'article..." required></textarea>
-        <div class="dash-form-actions">
-          <button type="submit" class="btn-primary">Publier l'article</button>
-        </div>
-      </form>
-
-      <div class="dash-table-wrap">
-        <table class="dash-table">
-          <thead>
-            <tr>
-              <th>Titre</th>
-              <th>Catégorie</th>
-              <th>Auteur</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="dash-articles-body">
-            <tr><td colspan="4">Chargement...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 4. MESSAGES DE CONTACT -->
-    <section class="dash-section">
-      <h2 class="section-title">Messages de Contact</h2>
-      <div class="dash-table-wrap">
-        <table class="dash-table">
-          <thead>
-            <tr>
-              <th>Nom</th>
-              <th>Email</th>
-              <th>Sujet</th>
-              <th>Message</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="dash-contacts-body">
-            <tr><td colspan="5">Chargement...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
   <!-- FOOTER -->
@@ -200,23 +403,8 @@
     <div class="container footer-container">
       <div class="footer-col footer-brand-col">
         <div class="footer-brand">
-          <div class="logo-icon">
-            <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
-              <path d="M26 13H17.5C15.5 13 14 14.5 14 16.5C14 18.5 15.5 20 17.5 20H22.5C24.5 20 26 21.5 26 23.5C26 25.5 24.5 27 22.5 27H14"
-                    stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="26" cy="13" r="2" fill="#22d3ee"/>
-              <circle cx="14" cy="27" r="2" fill="#22d3ee"/>
-              <defs>
-                <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#0284c7"/>
-                  <stop offset="1" stop-color="#0f172a"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
           <div class="logo-text">
-            SOMONE<span class="text-cyan">.GEAR</span>
+            SOMONE<span class="text-cyan"> GEAR</span>
           </div>
         </div>
         <p class="footer-slogan">L'équipement de référence pour les développeurs et passionnés de tech exigeants.</p>
@@ -227,6 +415,7 @@
         <ul class="footer-links-col">
           <li><a href="index.html">Accueil</a></li>
           <li><a href="produits.html">Boutique</a></li>
+          <li><a href="blog.html">Blog</a></li>
         </ul>
       </div>
 

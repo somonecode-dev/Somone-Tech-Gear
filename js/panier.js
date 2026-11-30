@@ -154,7 +154,7 @@ function removeFromCart(productId) {
 }
 
 // Fonction générique pour afficher la modale
-function openModal({ icon, title, message, showCancel = false, onConfirm }) {
+function openModal({ icon, title, message, showCancel = false, confirmText = 'Confirmer', onConfirm }) {
   const modal = document.getElementById('custom-modal');
   const modalIcon = document.getElementById('modal-icon');
   const modalTitle = document.getElementById('modal-title');
@@ -169,6 +169,7 @@ function openModal({ icon, title, message, showCancel = false, onConfirm }) {
   cancelBtn.style.display = showCancel ? 'inline-block' : 'none';
 
   const newConfirmBtn = confirmBtn.cloneNode(true);
+  newConfirmBtn.textContent = confirmText;
   confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
 
   newConfirmBtn.addEventListener('click', () => {
@@ -196,10 +197,118 @@ function clearCart() {
   });
 }
 
-// 2. Valider la commande et l'envoyer à l'API MongoDB (/api/orders)
-async function processCheckout() {
+// Gestion de la sélection du fournisseur mobile pour le paiement
+let selectedMobileProvider = 'Wave';
+
+// Mettre à jour l'interface en fonction du mode de paiement sélectionné
+function selectMobileProvider(provider) {
+  selectedMobileProvider = provider;
+  document.querySelectorAll('.provider-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.provider === provider);
+  });
+  const subLabel = document.getElementById('mobile-provider-label');
+  if (subLabel) subLabel.textContent = provider;
+  handlePaymentModeUI();
+}
+
+function handlePaymentModeUI() {
+  const checkedRadio = document.querySelector('input[name="paymentCategory"]:checked');
+  const category = checkedRadio ? checkedRadio.value : 'mobile';
+  const hiddenInput = document.getElementById('payment-method');
+  const providerBox = document.getElementById('mobile-provider-switch');
+
+  document.querySelectorAll('.payment-card').forEach(card => {
+    card.classList.toggle('active', card.dataset.paymentGroup === category);
+  });
+
+  if (providerBox) {
+    providerBox.style.display = category === 'mobile' ? 'flex' : 'none';
+  }
+
+  if (!hiddenInput) return;
+  if (category === 'mobile') {
+    hiddenInput.value = selectedMobileProvider;
+  } else if (category === 'card') {
+    hiddenInput.value = 'Carte bancaire';
+  } else {
+    hiddenInput.value = 'Paiement à la livraison';
+  }
+}
+
+// Ouvrir le formulaire de validation de commande
+function openCheckoutModal() {
   const panier = JSON.parse(localStorage.getItem('panier')) || [];
   if (panier.length === 0) return;
+
+  const modal = document.getElementById('checkout-modal');
+  const summaryBox = document.getElementById('checkout-summary-box');
+  if (!modal) return;
+
+  let subtotal = 0;
+  const itemsRows = panier.map(item => {
+    const product = findCatalogProduct(item.id);
+    const name = product ? (product.name || product.nom) : 'Produit';
+    const price = product ? Number(product.price ?? product.prix ?? 0) : Number(item.price || 0);
+    const qty = Number(item.quantite || 1);
+    const lineTotal = price * qty;
+    subtotal += lineTotal;
+
+    return `
+      <div class="checkout-summary-item">
+        <span>${name} <strong>(x${qty})</strong></span>
+        <span>${lineTotal.toLocaleString('fr-FR')} FCFA</span>
+      </div>
+    `;
+  }).join('');
+
+  const shippingFee = subtotal > 0 ? 2000 : 0;
+  const numericTotal = subtotal + shippingFee;
+
+  if (summaryBox) {
+    summaryBox.innerHTML = `
+      <div class="checkout-summary-items">${itemsRows}</div>
+      <div class="checkout-summary-line">
+        <span>Livraison</span>
+        <span>${shippingFee.toLocaleString('fr-FR')} FCFA</span>
+      </div>
+      <div class="checkout-summary-total">
+        <span>Total à payer</span>
+        <strong>${numericTotal.toLocaleString('fr-FR')} FCFA</strong>
+      </div>
+    `;
+  }
+
+  selectedMobileProvider = 'Wave';
+  selectMobileProvider('Wave');
+  const mobileRadio = document.querySelector('input[name="paymentCategory"][value="mobile"]');
+  if (mobileRadio) mobileRadio.checked = true;
+  handlePaymentModeUI();
+
+  modal.dataset.totalPrice = String(numericTotal);
+  modal.classList.add('active');
+}
+
+function closeCheckoutModal() {
+  const modal = document.getElementById('checkout-modal');
+  if (modal) modal.classList.remove('active');
+}
+
+// 2. Valider la commande depuis le formulaire et l'envoyer à l'API MongoDB (/api/orders)
+async function submitCheckoutOrder(event) {
+  if (event) event.preventDefault();
+
+  const panier = JSON.parse(localStorage.getItem('panier')) || [];
+  if (panier.length === 0) return;
+
+  const modal = document.getElementById('checkout-modal');
+  const form = document.getElementById('checkout-form');
+
+  const addressVal = document.getElementById('shipping-address')?.value.trim();
+  const cityVal = document.getElementById('shipping-city')?.value.trim();
+  const countryVal = document.getElementById('shipping-country')?.value.trim();
+  const paymentVal = document.getElementById('payment-method')?.value || 'Paiement à la livraison';
+
+  if (!addressVal || !cityVal || !countryVal) return;
 
   let subtotal = 0;
   const orderItems = [];
@@ -217,22 +326,15 @@ async function processCheckout() {
   }
 
   const shippingFee = subtotal > 0 ? 2000 : 0;
-  const numericTotal = subtotal + shippingFee;
-
-  // Récupère les champs d'adresse s'ils existent sur panier.html, sinon valeurs par défaut propres
-  const addressVal = document.getElementById('shipping-address')?.value.trim() || 'Somone / Dakar';
-  const cityVal = document.getElementById('shipping-city')?.value.trim() || 'Dakar';
-  const postalVal = document.getElementById('shipping-postal')?.value.trim() || '12500';
-  const countryVal = document.getElementById('shipping-country')?.value.trim() || 'Sénégal';
-  const paymentVal = document.getElementById('payment-method')?.value || 'Paiement à la livraison';
+  const numericTotal = Number(modal?.dataset.totalPrice) || (subtotal + shippingFee);
 
   const orderPayload = {
     orderItems,
     shippingAddress: {
       address: addressVal,
       city: cityVal,
-      postalCode: postalVal,
-      country: countryVal
+      country: countryVal,
+      postalCode: 'N/A'
     },
     paymentMethod: paymentVal,
     totalPrice: numericTotal
@@ -259,18 +361,24 @@ async function processCheckout() {
       mongoId: savedOrder._id || null,
       date: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
       articles: panier,
-      total: `${numericTotal.toLocaleString('fr-FR')} FCFA`
+      total: `${numericTotal.toLocaleString('fr-FR')} FCFA`,
+      shippingAddress: orderPayload.shippingAddress,
+      paymentMethod: paymentVal
     };
 
     const commandes = JSON.parse(localStorage.getItem('commandes')) || [];
     commandes.unshift(nouvelleCommande);
     localStorage.setItem('commandes', JSON.stringify(commandes));
 
+    closeCheckoutModal();
+    if (form) form.reset();
+
     openModal({
       icon: '🎉',
       title: 'Commande Confirmée !',
       message: `Merci pour votre achat. Votre commande N° ${commandId} a bien été enregistrée dans notre base de données.`,
       showCancel: false,
+      confirmText: 'Fermer',
       onConfirm: () => {
         localStorage.setItem('panier', JSON.stringify([]));
         renderCart();
@@ -289,7 +397,11 @@ async function processCheckout() {
   }
 }
 
-// --- Affichage de l'Historique des Commandes ---
+async function processCheckout() {
+  openCheckoutModal();
+}
+
+// Affichage de l'Historique des Commandes
 function renderOrdersHistory() {
   const container = document.getElementById('orders-history-container');
   if (!container) return;
@@ -306,8 +418,8 @@ function renderOrdersHistory() {
   }
 
   let html = `
-    <div class="history-actions" style="margin-bottom: 15px; text-align: right;">
-      <button onclick="clearOrderHistory()" class="btn-secondary" style="padding: 6px 12px; font-size: 0.9rem; cursor: pointer;">🗑️ Vider l'historique</button>
+    <div class="history-actions">
+      <button type="button" onclick="clearOrderHistory()" class="btn-secondary history-clear-btn">🗑️ Vider l'historique</button>
     </div>
   `;
 
@@ -324,37 +436,48 @@ function renderOrdersHistory() {
         : (product.image || 'https://via.placeholder.com/60x60?text=Somone');
 
       return `
-        <div class="order-item-row" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <img src="${mainImage}" alt="${name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; cursor: pointer;" onclick="openQuickView('${pid}')" onerror="this.src='https://via.placeholder.com/60x60?text=Somone'">
-            <div>
-              <h4 style="margin: 0; font-size: 0.95rem; cursor: pointer; color: #f8fafc;" onclick="openQuickView('${pid}')">${name}</h4>
-              <span style="font-size: 0.85rem; color: #94a3b8;">Quantité : <strong>x${item.quantite}</strong></span>
+        <div class="order-item-row">
+          <div class="order-item-main">
+            <img
+              src="${mainImage}"
+              alt="${name}"
+              class="order-item-thumb"
+              onclick="openQuickView('${pid}', true)"
+              onerror="this.src='https://via.placeholder.com/60x60?text=Somone'"
+            >
+            <div class="order-item-meta">
+              <h4 class="order-item-name" onclick="openQuickView('${pid}', true)">${name}</h4>
+              <span class="order-item-qty">Quantité : <strong>x${item.quantite}</strong></span>
             </div>
           </div>
-          <span style="font-weight: 500; color: #38bdf8;">${(price * item.quantite).toLocaleString('fr-FR')} FCFA</span>
+          <span class="order-item-subtotal">${(price * item.quantite).toLocaleString('fr-FR')} FCFA</span>
         </div>
       `;
     }).join('');
 
     return `
-      <div class="order-card" style="position: relative; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; background: rgba(15, 23, 42, 0.6);">
-        <div class="order-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-          <div>
-            <span class="order-id" style="font-weight: bold; color: #38bdf8; font-size: 1.05rem;">${cmd.id}</span>
-            <span class="order-date" style="color: #94a3b8; margin-left: 8px;">• ${cmd.date}</span>
+      <div class="order-card">
+        <div class="order-header">
+          <div class="order-header-left">
+            <span class="order-id">${cmd.id}</span>
+            <span class="order-date">• ${cmd.date}</span>
           </div>
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <span class="order-status" style="font-size: 0.85rem; background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 4px 10px; border-radius: 20px;">Enregistrée</span>
-            <button onclick="deleteSingleOrder('${cmd.id}')" style="background: none; border: none; cursor: pointer; color: #ef4444; font-size: 1rem;" title="Supprimer cette commande">🗑️</button>
+          <div class="order-header-right">
+            <span class="order-status">Enregistrée</span>
+            <button
+              type="button"
+              onclick="deleteSingleOrder('${cmd.id}')"
+              class="order-delete-btn"
+              title="Supprimer cette commande"
+            >🗑️</button>
           </div>
         </div>
         <div class="order-body">
           ${itemsHTML}
         </div>
-        <div class="order-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
-          <span style="color: #94a3b8;">Total réglé :</span>
-          <strong class="order-total" style="color: #38bdf8; font-size: 1.1rem;">${cmd.total}</strong>
+        <div class="order-footer">
+          <span class="order-total-label">Total réglé :</span>
+          <strong class="order-total">${cmd.total}</strong>
         </div>
       </div>
     `;
@@ -363,22 +486,43 @@ function renderOrdersHistory() {
   container.innerHTML = html;
 }
 
+// Supprimer une commande spécifique
 function deleteSingleOrder(orderId) {
-  let commandes = JSON.parse(localStorage.getItem('commandes')) || [];
-  commandes = commandes.filter(cmd => cmd.id !== orderId);
-  localStorage.setItem('commandes', JSON.stringify(commandes));
-  renderOrdersHistory();
+  const performDelete = () => {
+    const commandes = JSON.parse(localStorage.getItem('commandes')) || [];
+    const updatedCommandes = commandes.filter(cmd => String(cmd.id) !== String(orderId));
+    localStorage.setItem('commandes', JSON.stringify(updatedCommandes));
+    renderOrdersHistory();
+  };
+
+  if (typeof openModal === 'function') {
+    openModal({
+      icon: '🗑️',
+      title: 'Supprimer cette commande ?',
+      message: `Voulez-vous vraiment supprimer la commande ${orderId} de votre historique ?`,
+      showCancel: true,
+      onConfirm: performDelete
+    });
+  } else {
+    performDelete();
+  }
 }
 
+// Vider tout l'historique des commandes
 function clearOrderHistory() {
-  openModal({
-    icon: '🗑️',
-    title: "Vider l'historique ?",
-    message: "Êtes-vous sûr de vouloir supprimer toutes vos anciennes commandes ?",
-    showCancel: true,
-    onConfirm: () => {
-      localStorage.setItem('commandes', JSON.stringify([]));
-      renderOrdersHistory();
-    }
-  });
+  if (typeof openModal === 'function') {
+    openModal({
+      icon: '🗑️',
+      title: "Vider l'historique ?",
+      message: "Êtes-vous sûr de vouloir supprimer toutes vos anciennes commandes ?",
+      showCancel: true,
+      onConfirm: () => {
+        localStorage.setItem('commandes', JSON.stringify([]));
+        renderOrdersHistory();
+      }
+    });
+  } else {
+    localStorage.setItem('commandes', JSON.stringify([]));
+    renderOrdersHistory();
+  }
 }
