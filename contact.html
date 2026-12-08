@@ -30,11 +30,11 @@
       <!-- ACTIONS -->
       <div class="nav-actions">
         <a href="wishlist.html" class="icon-btn" title="Mes Favoris">
-          ❤️ <span id="wishlist-badge" class="badge">0</span>
+          <i data-lucide="heart"></i> <span id="wishlist-badge" class="badge">0</span>
         </a>
 
         <a href="panier.html" class="icon-btn" title="Mon Panier">
-          🛒 <span id="cart-badge" class="badge">0</span>
+          <i data-lucide="shopping-cart"></i> <span id="cart-badge" class="badge">0</span>
         </a>
 
         <!-- BOUTON HAMBURGER MOBILE -->
@@ -63,7 +63,7 @@
           <p class="contact-info-desc">N'hésitez pas à nous joindre directement via nos canaux officiels ou via le formulaire.</p>
 
           <div class="contact-detail-item">
-            <span class="contact-icon">📍</span>
+            <span class="contact-icon"><i data-lucide="map-pin"></i></span>
             <div>
               <h4>Adresse</h4>
               <p>Somone / Thiès, Sénégal</p>
@@ -71,7 +71,7 @@
           </div>
 
           <div class="contact-detail-item">
-            <span class="contact-icon">✉️</span>
+            <span class="contact-icon"><i data-lucide="mail"></i></span>
             <div>
               <h4>Email</h4>
               <p>contact@somonegear.sn</p>
@@ -79,7 +79,7 @@
           </div>
 
           <div class="contact-detail-item">
-            <span class="contact-icon">📞</span>
+            <span class="contact-icon"><i data-lucide="phone"></i></span>
             <div>
               <h4>Téléphone & WhatsApp</h4>
               <p>+221 77 000 00 00</p>
@@ -87,7 +87,7 @@
           </div>
 
           <div class="contact-detail-item">
-            <span class="contact-icon">🕒</span>
+            <span class="contact-icon"><i data-lucide="clock"></i></span>
             <div>
               <h4>Horaires de support</h4>
               <p>Lundi - Samedi : 09h00 - 19h00</p>
@@ -127,7 +127,7 @@
     <!-- MODALE DE CONFIRMATION -->
     <div id="custom-modal" class="modal-overlay">
       <div class="modal-content">
-        <div id="modal-icon" class="modal-icon">ℹ️</div>
+        <div id="modal-icon" class="modal-icon"><i data-lucide="info"></i></div>
         <h3 id="modal-title">Titre</h3>
         <p id="modal-message">Message</p>
         <div class="modal-actions">
@@ -185,6 +185,8 @@
   </footer>
 
   <!-- SCRIPTS JS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>if (window.lucide) lucide.createIcons();</script>
   <script src="js/main.js"></script>
   <script src="js/contact.js"></script>
 </body>

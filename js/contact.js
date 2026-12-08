@@ -73,7 +73,10 @@ function showContactConfirmation(name, email, onConfirm) {
   const cancelBtn = document.getElementById('modal-cancel-btn');
   const confirmBtn = document.getElementById('modal-confirm-btn');
 
-  if (modalIcon) modalIcon.textContent = '✅';
+  if (modalIcon) {
+    modalIcon.innerHTML = '<i data-lucide="check-circle-2"></i>';
+    if (window.lucide) lucide.createIcons();
+  }
   if (modalTitle) modalTitle.textContent = 'Message envoyé !';
   if (modalMessage) {
     modalMessage.textContent = `Merci ${name}, nous avons bien reçu votre message. Notre équipe vous répondra très vite à l'adresse ${email}.`;

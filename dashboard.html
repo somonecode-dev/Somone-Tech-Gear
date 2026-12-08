@@ -49,29 +49,29 @@
       aria-label="Réduire ou agrandir la navigation"
       data-tooltip="Réduire / Agrandir"
     >
-      ☰
+      <i data-lucide="menu"></i>
     </button>
   </div>
 
   <nav class="dash-nav">
     <a href="#section-stats" class="dash-nav-link active" data-tooltip="Vue d'ensemble">
-      <span class="dash-nav-icon" aria-hidden="true">📊</span>
+      <span class="dash-nav-icon" aria-hidden="true"><i data-lucide="bar-chart-2"></i></span>
       <span class="dash-nav-label">Vue d'ensemble</span>
     </a>
     <a href="#section-produits" class="dash-nav-link" data-tooltip="Produits">
-      <span class="dash-nav-icon" aria-hidden="true">📦</span>
+      <span class="dash-nav-icon" aria-hidden="true"><i data-lucide="package"></i></span>
       <span class="dash-nav-label">Produits</span>
     </a>
     <a href="#section-commandes" class="dash-nav-link" data-tooltip="Commandes">
-      <span class="dash-nav-icon" aria-hidden="true">🛒</span>
+      <span class="dash-nav-icon" aria-hidden="true"><i data-lucide="shopping-cart"></i></span>
       <span class="dash-nav-label">Commandes</span>
     </a>
     <a href="#section-articles" class="dash-nav-link" data-tooltip="Articles">
-      <span class="dash-nav-icon" aria-hidden="true">📝</span>
+      <span class="dash-nav-icon" aria-hidden="true"><i data-lucide="file-text"></i></span>
       <span class="dash-nav-label">Articles</span>
     </a>
     <a href="#section-messages" class="dash-nav-link" data-tooltip="Messages">
-      <span class="dash-nav-icon" aria-hidden="true">✉️</span>
+      <span class="dash-nav-icon" aria-hidden="true"><i data-lucide="mail"></i></span>
       <span class="dash-nav-label">Messages</span>
     </a>
   </nav>
@@ -130,27 +130,27 @@
            <div class="prod-dropzone" data-slot="1">
              <input type="file" id="prod-file-1" accept="image/*" hidden>
              <div class="dropzone-preview" id="dropzone-preview-1">
-               <span>📷 Image 1 (principale) — Glisser ou cliquer</span>
+               <span><i data-lucide="camera"></i> Image 1 (principale) — Glisser ou cliquer</span>
              </div>
-             <button type="button" class="dropzone-clear-btn" id="dropzone-clear-1" title="Supprimer l'image 1" aria-label="Supprimer l'image 1" hidden>🗑️</button>
+             <button type="button" class="dropzone-clear-btn" id="dropzone-clear-1" title="Supprimer l'image 1" aria-label="Supprimer l'image 1" hidden><i data-lucide="trash-2"></i></button>
              <input type="text" id="prod-image-1" placeholder="Ou coller l'URL de l'image 1">
            </div>
 
            <div class="prod-dropzone" data-slot="2">
              <input type="file" id="prod-file-2" accept="image/*" hidden>
              <div class="dropzone-preview" id="dropzone-preview-2">
-               <span>🖼️ Image 2 (galerie) — Glisser ou cliquer</span>
+               <span><i data-lucide="image"></i> Image 2 (galerie) — Glisser ou cliquer</span>
              </div>
-             <button type="button" class="dropzone-clear-btn" id="dropzone-clear-2" title="Supprimer l'image 2" aria-label="Supprimer l'image 2" hidden>🗑️</button>
+             <button type="button" class="dropzone-clear-btn" id="dropzone-clear-2" title="Supprimer l'image 2" aria-label="Supprimer l'image 2" hidden><i data-lucide="trash-2"></i></button>
              <input type="text" id="prod-image-2" placeholder="Ou coller l'URL de l'image 2">
            </div>
 
            <div class="prod-dropzone" data-slot="3">
              <input type="file" id="prod-file-3" accept="image/*" hidden>
              <div class="dropzone-preview" id="dropzone-preview-3">
-               <span>🖼️ Image 3 (galerie) — Glisser ou cliquer</span>
+               <span><i data-lucide="image"></i> Image 3 (galerie) — Glisser ou cliquer</span>
              </div>
-             <button type="button" class="dropzone-clear-btn" id="dropzone-clear-3" title="Supprimer l'image 3" aria-label="Supprimer l'image 3" hidden>🗑️</button>
+             <button type="button" class="dropzone-clear-btn" id="dropzone-clear-3" title="Supprimer l'image 3" aria-label="Supprimer l'image 3" hidden><i data-lucide="trash-2"></i></button>
              <input type="text" id="prod-image-3" placeholder="Ou coller l'URL de l'image 3">
            </div>
          </div>
@@ -188,7 +188,7 @@
         <div class="dash-modal-card dash-confirm-card" role="dialog" aria-modal="true" aria-labelledby="delete-product-title">
           <div class="dash-modal-header">
             <h3 id="delete-product-title">Confirmer la suppression</h3>
-            <button type="button" id="close-delete-product-btn" class="dash-modal-close" aria-label="Fermer">✕</button>
+            <button type="button" id="close-delete-product-btn" class="dash-modal-close" aria-label="Fermer"><i data-lucide="x"></i></button>
           </div>
           <div class="dash-modal-body">
             <p id="delete-product-message" class="dash-confirm-text">
@@ -234,7 +234,7 @@
         <div class="dash-modal-card" role="dialog" aria-modal="true" aria-labelledby="order-detail-title">
           <div class="dash-modal-header">
             <h3 id="order-detail-title">Détail de la commande</h3>
-            <button type="button" id="close-order-detail-btn" class="dash-modal-close" aria-label="Fermer">✕</button>
+            <button type="button" id="close-order-detail-btn" class="dash-modal-close" aria-label="Fermer"><i data-lucide="x"></i></button>
           </div>
           <div id="order-detail-body" class="dash-modal-body"></div>
         </div>
@@ -253,9 +253,9 @@
           <div class="prod-dropzone art-dropzone" data-art-slot="1">
            <input type="file" id="art-file-1" accept="image/*" hidden>
            <div class="dropzone-preview" id="art-dropzone-preview-1">
-             <span>🖼️ Image de l'article — Glisser ou cliquer</span>
+             <span><i data-lucide="image"></i> Image de l'article — Glisser ou cliquer</span>
            </div>
-           <button type="button" class="dropzone-clear-btn" id="art-dropzone-clear-1" title="Supprimer l'image" aria-label="Supprimer l'image" hidden>🗑️</button>
+           <button type="button" class="dropzone-clear-btn" id="art-dropzone-clear-1" title="Supprimer l'image" aria-label="Supprimer l'image" hidden><i data-lucide="trash-2"></i></button>
            <input type="text" id="art-image" placeholder="Ou coller l'URL de l'image (optionnel)">
           </div>
          </div>
@@ -289,7 +289,7 @@
              <h3 id="art-modal-title">Détails de l'article</h3>
              <div class="art-modal-header-actions">
                <button type="button" id="art-toggle-edit-btn" class="dash-btn-secondary">Modifier</button>
-               <button type="button" id="close-article-modal-btn" class="dash-modal-close" aria-label="Fermer">✕</button>
+               <button type="button" id="close-article-modal-btn" class="dash-modal-close" aria-label="Fermer"><i data-lucide="x"></i></button>
              </div>
            </div>
 
@@ -334,9 +334,9 @@
                <div class="prod-dropzone art-dropzone" data-art-slot="2">
                  <input type="file" id="art-file-2" accept="image/*" hidden>
                  <div class="dropzone-preview" id="art-dropzone-preview-2">
-                   <span>🖼️ Image de l'article — Glisser ou cliquer</span>
+                   <span><i data-lucide="image"></i> Image de l'article — Glisser ou cliquer</span>
                  </div>
-                 <button type="button" class="dropzone-clear-btn" id="art-dropzone-clear-2" title="Supprimer l'image" aria-label="Supprimer l'image" hidden>🗑️</button>
+                 <button type="button" class="dropzone-clear-btn" id="art-dropzone-clear-2" title="Supprimer l'image" aria-label="Supprimer l'image" hidden><i data-lucide="trash-2"></i></button>
                  <input type="text" id="edit-art-image" placeholder="Ou coller l'URL de l'image">
                </div>
 
@@ -357,7 +357,7 @@
          <div class="dash-modal-card dash-confirm-card" role="dialog" aria-modal="true" aria-labelledby="delete-article-title">
            <div class="dash-modal-header">
              <h3 id="delete-article-title">Confirmer la suppression</h3>
-             <button type="button" id="close-delete-article-btn" class="dash-modal-close" aria-label="Fermer">✕</button>
+             <button type="button" id="close-delete-article-btn" class="dash-modal-close" aria-label="Fermer"><i data-lucide="x"></i></button>
            </div>
            <div class="dash-modal-body">
              <p id="delete-article-message" class="dash-confirm-text">
@@ -404,7 +404,7 @@
       <div class="footer-col footer-brand-col">
         <div class="footer-brand">
           <div class="logo-text">
-            SOMONE<span class="text-cyan"> GEAR</span>
+            SOMONE<span> GEAR</span>
           </div>
         </div>
         <p class="footer-slogan">L'équipement de référence pour les développeurs et passionnés de tech exigeants.</p>
@@ -437,6 +437,8 @@
   </footer>
 
   <!-- SCRIPTS JS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>if (window.lucide) lucide.createIcons();</script>
   <script src="js/main.js"></script>
   <script src="js/dashboard.js"></script>
 </body>

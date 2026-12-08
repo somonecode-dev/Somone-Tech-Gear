@@ -102,7 +102,7 @@ function renderFeaturedProducts() {
         <div class="product-image-container">
           <span class="product-category">${product.category}</span>
           <button class="fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlist('${safeId}')" title="Favoris">
-            ${isFav ? '❤️' : '🤍'}
+            <i data-lucide="heart"></i>
           </button>
           <img
             src="${product.mainImage}"
@@ -119,13 +119,15 @@ function renderFeaturedProducts() {
           <div class="product-footer">
             <span class="product-price">${product.price.toLocaleString('fr-FR')} FCFA</span>
             <button class="add-cart-btn" onclick="addToCart('${safeId}', this)">
-              🛒 Ajouter
+              <i data-lucide="shopping-cart"></i> Ajouter
             </button>
           </div>
         </div>
       </div>
     `;
   }).join('');
+
+  if (window.lucide) lucide.createIcons();
 }
 
 // Fonction d'ajout au panier depuis l'accueil

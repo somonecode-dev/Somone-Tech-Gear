@@ -1,5 +1,5 @@
-// const DASH_API_BASE = 'https://somone-tech-gear-backend.onrender.com/api';
-const DASH_API_BASE = 'http://localhost:5000/api';
+const DASH_API_BASE = 'https://somone-tech-gear-backend.onrender.com/api';
+// const DASH_API_BASE = 'http://localhost:5000/api';
 const DEFAULT_PRODUCT_IMAGE = 'https://via.placeholder.com/300x200?text=Somone+Gear';
 const DEFAULT_ARTICLE_IMAGE = 'https://images.unsplash.com/photo-1518770660439-4636190af475';
 
@@ -71,9 +71,9 @@ function setDropzonePreview(slot, src) {
   const clearBtn = document.getElementById(`dropzone-clear-${slot}`);
   if (!preview) return;
   const labels = {
-    1: '📷 Image 1 (principale) — Glisser ou cliquer',
-    2: '🖼️ Image 2 (galerie) — Glisser ou cliquer',
-    3: '🖼️ Image 3 (galerie) — Glisser ou cliquer'
+    1: '<i data-lucide="camera"></i> Image 1 (principale) — Glisser ou cliquer',
+    2: '<i data-lucide="image"></i> Image 2 (galerie) — Glisser ou cliquer',
+    3: '<i data-lucide="image"></i> Image 3 (galerie) — Glisser ou cliquer'
   };
   const cleanSrc = (src || '').trim();
   if (cleanSrc) {
@@ -81,9 +81,10 @@ function setDropzonePreview(slot, src) {
     preview.classList.add('has-image');
     if (clearBtn) clearBtn.hidden = false;
   } else {
-    preview.innerHTML = `<span>${labels[slot]}</span>`;
+    preview.innerHTML = `<span class="dropzone-label">${labels[slot]}</span>`;
     preview.classList.remove('has-image');
     if (clearBtn) clearBtn.hidden = true;
+    if (window.lucide) lucide.createIcons();
   }
 }
 
@@ -432,8 +433,8 @@ function openOrderDetailModal(orderId) {
     </div>
 
     ${hasStockIssue
-      ? `<div class="order-stock-alert">⚠️ Attention : un ou plusieurs articles dépassent le stock actuellement disponible.</div>`
-      : `<div class="order-stock-ok">✅ Stock vérifié : tous les articles sont disponibles en quantité suffisante.</div>`
+      ? `<div class="order-stock-alert"><i data-lucide="alert-triangle"></i><span>Attention : un ou plusieurs articles dépassent le stock actuellement disponible.</span></div>`
+      : `<div class="order-stock-ok"><i data-lucide="check-circle-2"></i><span>Stock vérifié : tous les articles sont disponibles en quantité suffisante.</span></div>`
     }
 
     <div class="dash-table-wrap">
@@ -452,6 +453,7 @@ function openOrderDetailModal(orderId) {
     </div>
   `;
 
+  if (window.lucide) lucide.createIcons();
   modal.hidden = false;
 }
 
@@ -560,7 +562,7 @@ async function handleOrderStatusChange(selectEl) {
 
     if (typeof openModal === 'function') {
       openModal({
-        icon: '✅',
+        icon: '<i data-lucide="check-circle-2"></i>',
         title: 'Statut mis à jour',
         message: `Le statut de la commande est passé à « ${newStatus} ».`
       });
@@ -569,7 +571,7 @@ async function handleOrderStatusChange(selectEl) {
     console.error('Erreur mise à jour statut commande :', err);
     if (typeof openModal === 'function') {
       openModal({
-        icon: '⚠️',
+        icon: '<i data-lucide="alert-triangle"></i>',
         title: 'Erreur',
         message: err.message || 'Impossible de modifier le statut.'
       });
@@ -596,9 +598,10 @@ function setArticleDropzonePreview(slot, src) {
     preview.classList.add('has-image');
     if (clearBtn) clearBtn.hidden = false;
   } else {
-    preview.innerHTML = `<span>🖼️ Image de l'article — Glisser ou cliquer</span>`;
+    preview.innerHTML = `<span class="dropzone-label"><i data-lucide="image"></i> Image de l'article — Glisser ou cliquer</span>`;
     preview.classList.remove('has-image');
     if (clearBtn) clearBtn.hidden = true;
+    if (window.lucide) lucide.createIcons();
   }
 }
 
@@ -1083,5 +1086,3 @@ if (dashSidebar && pageFooter && 'IntersectionObserver' in window) {
 
   footerObserver.observe(pageFooter);
 }
-
-

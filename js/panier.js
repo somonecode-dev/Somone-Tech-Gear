@@ -50,12 +50,13 @@ function renderCart() {
   if (panier.length === 0) {
     container.innerHTML = `
       <div class="empty-state">
-        <div class="empty-icon">🛒</div>
+        <div class="empty-icon"><i data-lucide="shopping-cart"></i></div>
         <h2>Votre panier est vide</h2>
         <p>Découvrez nos équipements haute performance et ajoutez vos coups de cœur !</p>
         <a href="produits.html" class="btn-primary">Explorer la boutique</a>
       </div>
     `;
+    if (window.lucide) lucide.createIcons();
     if (summaryBlock) summaryBlock.style.display = 'none';
     return;
   }
@@ -102,11 +103,13 @@ function renderCart() {
         </div>
 
         <button class="remove-btn" onclick="removeFromCart('${pid}')" title="Supprimer">
-          🗑️
+          <i data-lucide="trash-2"></i>
         </button>
       </div>
     `;
   }).join('');
+
+  if (window.lucide) lucide.createIcons();
 
   updateSummaryCalculations(subtotal);
 }
@@ -162,7 +165,8 @@ function openModal({ icon, title, message, showCancel = false, confirmText = 'Co
   const cancelBtn = document.getElementById('modal-cancel-btn');
   const confirmBtn = document.getElementById('modal-confirm-btn');
 
-  modalIcon.textContent = icon || 'ℹ️';
+  modalIcon.innerHTML = icon || '<i data-lucide="info"></i>';
+  if (window.lucide) lucide.createIcons();
   modalTitle.textContent = title;
   modalMessage.textContent = message;
 
@@ -185,7 +189,7 @@ function openModal({ icon, title, message, showCancel = false, confirmText = 'Co
 // 1. Vider le panier avec confirmation
 function clearCart() {
   openModal({
-    icon: '🗑️',
+    icon: '<i data-lucide="trash-2"></i>',
     title: 'Vider le panier ?',
     message: 'Êtes-vous sûr de vouloir retirer tous les articles de votre panier ?',
     showCancel: true,
@@ -374,7 +378,7 @@ async function submitCheckoutOrder(event) {
     if (form) form.reset();
 
     openModal({
-      icon: '🎉',
+      icon: '<i data-lucide="party-popper"></i>',
       title: 'Commande Confirmée !',
       message: `Merci pour votre achat. Votre commande N° ${commandId} a bien été enregistrée dans notre base de données.`,
       showCancel: false,
@@ -389,7 +393,7 @@ async function submitCheckoutOrder(event) {
   } catch (error) {
     console.error("Erreur lors de l'envoi de la commande :", error);
     openModal({
-      icon: '⚠️',
+      icon: '<i data-lucide="alert-triangle"></i>',
       title: 'Erreur de commande',
       message: `Impossible d'enregistrer la commande sur le serveur : ${error.message}`,
       showCancel: false
@@ -419,7 +423,7 @@ function renderOrdersHistory() {
 
   let html = `
     <div class="history-actions">
-      <button type="button" onclick="clearOrderHistory()" class="btn-secondary history-clear-btn">🗑️ Vider l'historique</button>
+      <button type="button" onclick="clearOrderHistory()" class="btn-secondary history-clear-btn"><i data-lucide="trash-2"></i> Vider l'historique</button>
     </div>
   `;
 
@@ -469,7 +473,7 @@ function renderOrdersHistory() {
               onclick="deleteSingleOrder('${cmd.id}')"
               class="order-delete-btn"
               title="Supprimer cette commande"
-            >🗑️</button>
+            ><i data-lucide="trash-2"></i></button>
           </div>
         </div>
         <div class="order-body">
@@ -484,6 +488,7 @@ function renderOrdersHistory() {
   }).join('');
 
   container.innerHTML = html;
+  if (window.lucide) lucide.createIcons();
 }
 
 // Supprimer une commande spécifique
@@ -497,7 +502,7 @@ function deleteSingleOrder(orderId) {
 
   if (typeof openModal === 'function') {
     openModal({
-      icon: '🗑️',
+      icon: '<i data-lucide="trash-2"></i>',
       title: 'Supprimer cette commande ?',
       message: `Voulez-vous vraiment supprimer la commande ${orderId} de votre historique ?`,
       showCancel: true,
@@ -512,7 +517,7 @@ function deleteSingleOrder(orderId) {
 function clearOrderHistory() {
   if (typeof openModal === 'function') {
     openModal({
-      icon: '🗑️',
+      icon: '<i data-lucide="trash-2"></i>',
       title: "Vider l'historique ?",
       message: "Êtes-vous sûr de vouloir supprimer toutes vos anciennes commandes ?",
       showCancel: true,

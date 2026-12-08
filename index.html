@@ -33,11 +33,11 @@
       <!-- ACTIONS -->
       <div class="nav-actions">
         <a href="wishlist.html" class="icon-btn" title="Mes Favoris">
-          ❤️ <span id="wishlist-badge" class="badge">0</span>
+          <i data-lucide="heart"></i> <span id="wishlist-badge" class="badge">0</span>
         </a>
 
         <a href="panier.html" class="icon-btn" title="Mon Panier">
-          🛒 <span id="cart-badge" class="badge">0</span>
+          <i data-lucide="shopping-cart"></i> <span id="cart-badge" class="badge">0</span>
         </a>
 
         <!-- BOUTON HAMBURGER MOBILE -->
@@ -186,6 +186,8 @@
 
   <!-- SCRIPTS JS -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>if (window.lucide) lucide.createIcons();</script>
   <script src="js/main.js"></script>
   <script src="js/index.js"></script>
 </body>

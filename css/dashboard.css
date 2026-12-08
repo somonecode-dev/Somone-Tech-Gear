@@ -1,7 +1,5 @@
 /* DASHBOARD ADMINISTRATEUR */
 
-
-
 /* Masque systématiquement tout élément portant l'attribut HTML hidden */
 [hidden] {
   display: none !important;
@@ -17,8 +15,13 @@
 .dash-hero-banner {
   position: relative;
   background:
-    linear-gradient(135deg, rgba(8, 28, 44, 0.88) 0%, rgba(14, 116, 144, 0.78) 55%, rgba(6, 182, 212, 0.68) 100%),
-    url('../images/dash-banner.jpg') center / cover no-repeat;
+    linear-gradient(
+      135deg,
+      rgba(8, 28, 44, 0.88) 0%,
+      rgba(14, 116, 144, 0.78) 55%,
+      rgba(6, 182, 212, 0.68) 100%
+    ),
+    url("../images/dash-banner.jpg") center / cover no-repeat;
   border-radius: 16px;
   padding: 28px 26px;
   margin-bottom: 32px;
@@ -65,7 +68,9 @@
   border-radius: var(--radius);
   padding: 20px 18px;
   box-shadow: 0 6px 18px rgba(8, 28, 44, 0.14);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .dash-stat-card:hover {
@@ -99,7 +104,11 @@
   border-radius: 10px;
   box-shadow: 0 4px 12px rgba(4, 20, 32, 0.22);
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .dash-hero-banner #refresh-all-btn:hover,
@@ -335,13 +344,17 @@ html {
   font-size: 0.94rem;
   font-weight: 600;
   color: var(--text-main);
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .dash-nav-icon {
   width: 20px;
   text-align: center;
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
@@ -392,7 +405,9 @@ html {
     max-height: calc(100vh - 124px);
     overflow-y: visible;
     z-index: 30;
-    transition: width 0.22s ease, left 0.22s ease;
+    transition:
+      width 0.22s ease,
+      left 0.22s ease;
   }
 
   .dash-main-content {
@@ -412,7 +427,7 @@ html {
     position: relative;
   }
 
- .dash-layout.sidebar-collapsed .dash-sidebar-toggle,
+  .dash-layout.sidebar-collapsed .dash-sidebar-toggle,
   .dash-layout.sidebar-collapsed .dash-nav-link {
     position: relative;
   }
@@ -439,7 +454,7 @@ html {
 
   .dash-layout.sidebar-collapsed .dash-sidebar-toggle:hover::before,
   .dash-layout.sidebar-collapsed .dash-nav-link:hover::before {
-    content: '';
+    content: "";
     position: absolute;
     left: calc(100% + 6px);
     top: 50%;
@@ -452,11 +467,14 @@ html {
 }
 
 /* Masque proprement la sidebar lorsqu'on atteint le footer */
-  .dash-sidebar.hide-on-footer {
-    opacity: 0;
-    pointer-events: none;
-    transition: width 0.22s ease, left 0.22s ease, opacity 0.18s ease;
-  }
+.dash-sidebar.hide-on-footer {
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.22s ease,
+    left 0.22s ease,
+    opacity 0.18s ease;
+}
 
 /* Ajuste le scroll pour que les sections soient bien visibles sous la barre de navigation */
 #section-stats,
@@ -562,7 +580,6 @@ html {
   }
 }
 
-
 /* --- BOUTON VOIR (DÉTAIL COMMANDE) --- */
 .dash-btn-secondary {
   background: rgba(6, 182, 212, 0.12);
@@ -574,7 +591,10 @@ html {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.15s ease;
 }
 
 .dash-btn-secondary:hover {
@@ -633,7 +653,11 @@ html {
   justify-content: space-between;
   gap: 12px;
   padding: 16px 20px;
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(8, 145, 178, 0.04));
+  background: linear-gradient(
+    135deg,
+    rgba(6, 182, 212, 0.12),
+    rgba(8, 145, 178, 0.04)
+  );
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
@@ -658,7 +682,10 @@ html {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .dash-modal-close:hover {
@@ -748,7 +775,6 @@ html {
   }
 }
 
-
 /* --- DROPZONES IMAGES PRODUITS --- */
 .prod-image-slots {
   grid-column: 1 / -1;
@@ -766,7 +792,9 @@ html {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .prod-dropzone.is-dragover {
@@ -812,14 +840,14 @@ html {
   border: 1px solid rgba(239, 68, 68, 0.35);
   background: rgba(255, 255, 255, 0.94);
   color: #dc2626;
-  font-size: 0.9rem;
-  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
-  transition: background-color 0.18s ease, transform 0.15s ease;
+  transition:
+    background-color 0.18s ease,
+    transform 0.15s ease;
   z-index: 2;
 }
 
@@ -883,7 +911,6 @@ html {
   padding: 8px 14px;
   font-weight: 600;
 }
-
 
 /* --- ARTICLES : DROPZONE & MODALE DÉTAIL/ÉDITION --- */
 .art-image-box {
@@ -1003,7 +1030,9 @@ html {
   color: #0f172a;
   font-family: inherit;
   font-size: 0.92rem;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .art-edit-form input[type="text"]:focus,
@@ -1044,3 +1073,39 @@ html {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- ICÔNES LUCIDE --- */
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.nav-icon svg.lucide {
+  width: 20px;
+  height: 20px;
+}
+
+.empty-state-icon svg.lucide {
+  width: 48px;
+  height: 48px;
+  stroke-width: 1.5;
+  color: var(--accent-blue, #0284c7);
+}
+
+
+.dropzone-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.order-stock-alert,
+.order-stock-ok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+

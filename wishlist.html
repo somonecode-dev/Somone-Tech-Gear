@@ -30,11 +30,11 @@
       <!-- ACTIONS -->
       <div class="nav-actions">
         <a href="wishlist.html" class="icon-btn" title="Mes Favoris">
-          ❤️ <span id="wishlist-badge" class="badge">0</span>
+          <i data-lucide="heart"></i> <span id="wishlist-badge" class="badge">0</span>
         </a>
 
         <a href="panier.html" class="icon-btn" title="Mon Panier">
-          🛒 <span id="cart-badge" class="badge">0</span>
+          <i data-lucide="shopping-cart"></i> <span id="cart-badge" class="badge">0</span>
         </a>
 
         <!-- BOUTON HAMBURGER MOBILE -->
@@ -78,7 +78,7 @@
           <p id="qv-price" class="qv-price-tag"></p>
           <p id="qv-description"></p>
           <div class="qv-actions">
-            <button id="qv-add-btn" class="btn-primary">🛒 Ajouter au panier</button>
+            <button id="qv-add-btn" class="btn-primary"><i data-lucide="shopping-cart"></i> Ajouter au panier</button>
           </div>
         </div>
       </div>
@@ -132,6 +132,8 @@
   </footer>
 
   <!-- SCRIPTS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>if (window.lucide) lucide.createIcons();</script>
   <script src="js/main.js"></script>
   <script src="js/wishlist.js"></script>
 </body>

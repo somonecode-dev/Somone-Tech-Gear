@@ -30,11 +30,11 @@
       <!-- ACTIONS -->
       <div class="nav-actions">
         <a href="wishlist.html" class="icon-btn" title="Mes Favoris">
-          ❤️ <span id="wishlist-badge" class="badge">0</span>
+          <i data-lucide="heart"></i> <span id="wishlist-badge" class="badge">0</span>
         </a>
 
         <a href="panier.html" class="icon-btn" title="Mon Panier">
-          🛒 <span id="cart-badge" class="badge">0</span>
+          <i data-lucide="shopping-cart"></i> <span id="cart-badge" class="badge">0</span>
         </a>
 
         <!-- BOUTON HAMBURGER MOBILE -->
@@ -85,7 +85,7 @@
 
     <!-- HISTORIQUE DES COMMANDES -->
     <section class="orders-section" id="orders-section">
-      <h2 class="section-title">📦 Mes Commandes Récentes</h2>
+      <h2 class="section-title"><i data-lucide="package"></i> Mes Commandes Récentes</h2>
       <div id="orders-history-container">
         <!-- Généré dynamiquement par JS -->
       </div>
@@ -95,7 +95,7 @@
     <!-- MODALE DE CONFIRMATION / ALERTE -->
     <div id="custom-modal" class="modal-overlay">
      <div class="modal-content">
-       <div class="modal-icon" id="modal-icon">✅</div>
+       <div class="modal-icon" id="modal-icon"><i data-lucide="check-circle-2"></i></div>
        <h3 id="modal-title">Titre de la modale</h3>
        <p id="modal-message">Message explicatif ici...</p>
        <div class="modal-actions">
@@ -110,7 +110,7 @@
       <div class="modal-content checkout-modal-content">
         <button type="button" class="modal-close-btn" onclick="closeCheckoutModal()" aria-label="Fermer">&times;</button>
         <div class="checkout-modal-header">
-          <div class="modal-icon">📦</div>
+          <div class="modal-icon"><i data-lucide="package"></i></div>
           <h3>Finaliser la commande</h3>
           <p>Renseignez vos informations de livraison et votre mode de paiement.</p>
         </div>
@@ -163,19 +163,19 @@
             <div class="payment-cards-grid" role="radiogroup" aria-label="Mode de paiement">
               <label class="payment-card active" data-payment-group="mobile">
                 <input type="radio" name="paymentCategory" value="mobile" checked onchange="handlePaymentModeUI()">
-                <span class="payment-card-title">📱 Mobile Money</span>
+                <span class="payment-card-title"><i data-lucide="smartphone"></i> Mobile Money</span>
                 <span class="payment-card-sub" id="mobile-provider-label">Wave</span>
               </label>
 
               <label class="payment-card" data-payment-group="card">
                 <input type="radio" name="paymentCategory" value="card" onchange="handlePaymentModeUI()">
-                <span class="payment-card-title">💳 Carte bancaire</span>
+                <span class="payment-card-title"><i data-lucide="credit-card"></i> Carte bancaire</span>
                 <span class="payment-card-sub">Visa / Mastercard</span>
               </label>
 
               <label class="payment-card" data-payment-group="delivery">
                 <input type="radio" name="paymentCategory" value="delivery" onchange="handlePaymentModeUI()">
-                <span class="payment-card-title">🚚 À la livraison</span>
+                <span class="payment-card-title"><i data-lucide="truck"></i> À la livraison</span>
                 <span class="payment-card-sub">Espèces</span>
               </label>
             </div>
@@ -271,6 +271,8 @@
   </footer>
 
   <!-- SCRIPTS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>if (window.lucide) lucide.createIcons();</script>
   <script src="js/main.js"></script>
   <script src="js/panier.js"></script>
 </body>

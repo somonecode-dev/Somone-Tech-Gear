@@ -47,12 +47,13 @@ function renderWishlistPage() {
   if (wishlistIds.length === 0) {
     container.innerHTML = `
       <div class="empty-state">
-        <div class="empty-icon">❤️</div>
+        <div class="empty-icon"><i data-lucide="heart"></i></div>
         <h2>Votre liste de favoris est vide</h2>
         <p>Vous n'avez pas encore ajouté d'articles à vos favoris.</p>
         <a href="produits.html" class="btn-primary">Explorer la boutique</a>
       </div>
     `;
+    if (window.lucide) lucide.createIcons();
     return;
   }
 
@@ -63,12 +64,13 @@ function renderWishlistPage() {
   if (wishlistProducts.length === 0) {
     container.innerHTML = `
       <div class="empty-state">
-        <div class="empty-icon">❤️</div>
+        <div class="empty-icon"><i data-lucide="heart"></i></div>
         <h2>Votre liste de favoris est vide</h2>
         <p>Aucun article correspondant trouvé dans le catalogue.</p>
         <a href="produits.html" class="btn-primary">Explorer la boutique</a>
       </div>
     `;
+    if (window.lucide) lucide.createIcons();
     return;
   }
 
@@ -86,7 +88,7 @@ function renderWishlistPage() {
         <div class="product-image-container">
           <span class="product-category">${category}</span>
           <button class="fav-btn active" onclick="event.stopPropagation(); removeWishlistAndRender('${pid}')" title="Retirer des favoris">
-            ❤️
+            <i data-lucide="heart"></i>
           </button>
           <img 
             src="${imgSrc}" 
@@ -103,13 +105,15 @@ function renderWishlistPage() {
           <div class="product-footer">
             <span class="product-price">${price.toLocaleString('fr-FR')} FCFA</span>
             <button class="add-cart-btn" onclick="addToCartWishlist('${pid}', this)">
-              🛒 Ajouter
+              <i data-lucide="shopping-cart"></i> Ajouter
             </button>
           </div>
         </div>
       </div>
     `;
   }).join('');
+
+  if (window.lucide) lucide.createIcons();
 }
 
 function removeWishlistAndRender(productId) {
